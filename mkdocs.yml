@@ -1,4 +1,4 @@
-site_name: AI-first Fixed Price Risks
+site_name: AI-first Fixed Price Projects
 site_description: A knowledge base of risks in AI-first projects delivered at a fixed price
 
 theme:
@@ -9,13 +9,13 @@ theme:
     code: JetBrains Mono
   palette:
     - scheme: default
-      primary: deep purple
+      primary: indigo
       accent: teal
       toggle:
         icon: material/weather-night
         name: Dark mode
     - scheme: slate
-      primary: deep purple
+      primary: indigo
       accent: teal
       toggle:
         icon: material/weather-sunny
@@ -34,20 +34,12 @@ extra_css:
 
 nav:
   - Home: index.md
-  - How to use: how-to-use.md
-  - Fundamentals:
-      - What is project risk: fundamentals/what-is-risk.md
-      - Risk identification: fundamentals/risk-identification.md
-  - Risks:
-      - Overview and risk map: risks/index.md
-      - Scope and requirements: risks/scope.md
-      - Model quality: risks/model-quality.md
-      - Client data: risks/client-data.md
-      - Costs: risks/costs.md
-      - Acceptance: risks/acceptance.md
-  - Checklists:
-      - Before pricing: checklists/pricing.md
-  - Risk template: risk-template.md
+  - Areas:
+      - What is project risk: areas/what-is-risk.md
+      - Risk identification: areas/risk-identification.md
+
+extra:
+  generator: false
 
 markdown_extensions:
   - admonition
