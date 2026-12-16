@@ -34,9 +34,11 @@ extra_css:
 
 nav:
   - Home: index.md
+  - Learning plan: learning-plan.md
   - Areas:
-      - What is a project risk: areas/what-is-risk.md
-      - Risk identification: areas/risk-identification.md
+      - Risk:
+          - What is a project risk: areas/what-is-risk.md
+          - Risk identification: areas/risk-identification.md
 
 extra:
   generator: false
