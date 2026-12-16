@@ -35,7 +35,7 @@ extra_css:
 nav:
   - Home: index.md
   - Areas:
-      - What is project risk: areas/what-is-risk.md
+      - What is a project risk: areas/what-is-risk.md
       - Risk identification: areas/risk-identification.md
 
 extra:

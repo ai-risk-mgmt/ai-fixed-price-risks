@@ -3,7 +3,7 @@ hide:
   - navigation
 ---
 
-# What is project risk
+# What is a project risk
 
 <p class="lead"><strong>A project risk is an uncertain event or condition that, if it occurs, would affect at least one project objective</strong>: scope, schedule, cost or quality. The key word is <em>uncertain</em>. A risk has not happened yet, and it may never happen.</p>
 

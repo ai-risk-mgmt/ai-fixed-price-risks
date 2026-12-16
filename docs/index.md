@@ -12,7 +12,7 @@ title: Home
 <div class="card risk" markdown>
 <span class="icon">:material-shield-alert-outline:</span>
 <span class="kicker">Area 1</span>
-<p class="title">What is project risk</p>
+<p class="title">What is a project risk</p>
 
 Risk, issue and assumption: how they differ and how one turns into another. The four-step risk management cycle.
 
