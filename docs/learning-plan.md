@@ -15,8 +15,8 @@ hide:
 
 <div class="plan" markdown>
 
-<div class="plan-row live"><span class="no">1</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="../areas/what-is-risk/">What is a project risk</a></p><p class="l">Risk vs issue vs assumption; the cycle: identify, assess, respond, monitor</p></div><span class="status live">Available</span></div>
-<div class="plan-row live"><span class="no">2</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="../areas/risk-identification/">Risk identification</a></p><p class="l">Techniques: brainstorming, checklists, assumption analysis, pre-mortem</p></div><span class="status live">Available</span></div>
+<div class="plan-row live"><span class="no">1</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="areas/what-is-risk.md">What is a project risk</a></p><p class="l">Risk vs issue vs assumption; the cycle: identify, assess, respond, monitor</p></div><span class="status live">Available</span></div>
+<div class="plan-row live"><span class="no">2</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="areas/risk-identification.md">Risk identification</a></p><p class="l">Techniques: brainstorming, checklists, assumption analysis, pre-mortem</p></div><span class="status live">Available</span></div>
 <div class="plan-row"><span class="no">3</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Risk assessment</p><p class="l">Probability × impact, 5×5 matrix, risk exposure</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">4</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Risk response</p><p class="l">Avoid, transfer, mitigate, accept; contingency plan; risk owner</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">5</span><div class="body"><span class="area a-fp">AI-first FP</span><p class="t">The fixed price model</p><p class="l">FP vs T&M vs Fixed Capacity; risk reserve; change requests</p></div><span class="status soon">Coming soon</span></div>

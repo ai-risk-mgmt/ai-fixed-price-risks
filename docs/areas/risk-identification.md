@@ -5,7 +5,7 @@ hide:
 
 # Risk identification
 
-<p class="lead"><strong>Risk identification is the first step of the <a href="../what-is-risk/#cycle">risk management cycle</a>.</strong> Its goal is a list of risks that is as complete as possible, with each risk described clearly enough to be assessed. No single technique finds everything, so good practice is to combine several techniques and involve people with different perspectives. This area covers four core techniques from project management practice and one technique specific to AI projects.</p>
+<p class="lead"><strong>Risk identification is the first step of the <a href="what-is-risk.md#cycle">risk management cycle</a>.</strong> Its goal is a list of risks that is as complete as possible, with each risk described clearly enough to be assessed. No single technique finds everything, so good practice is to combine several techniques and involve people with different perspectives. This area covers four core techniques from project management practice and one technique specific to AI projects.</p>
 
 ## Four core techniques
 
