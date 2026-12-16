@@ -24,7 +24,7 @@ Risk, issue and assumption: how they differ and how one turns into another. The 
 <span class="kicker">Area 2</span>
 <p class="title">Risk identification</p>
 
-Four core techniques (brainstorming, checklists, assumption analysis and pre-mortem) and when to use each.
+Four core techniques (brainstorming, checklists, assumption analysis and pre-mortem), one AI-specific technique, and when to use each.
 
 [Read the area :octicons-arrow-right-24:](areas/risk-identification.md){ .stretch .more }
 </div>

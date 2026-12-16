@@ -5,7 +5,7 @@ hide:
 
 # Risk identification
 
-<p class="lead"><strong>Risk identification is the first step of the <a href="../what-is-risk/#cycle">risk management cycle</a>.</strong> Its goal is a list of risks that is as complete as possible, with each risk described clearly enough to be assessed. No single technique finds everything, so good practice is to combine several techniques and involve people with different perspectives.</p>
+<p class="lead"><strong>Risk identification is the first step of the <a href="../what-is-risk/#cycle">risk management cycle</a>.</strong> Its goal is a list of risks that is as complete as possible, with each risk described clearly enough to be assessed. No single technique finds everything, so good practice is to combine several techniques and involve people with different perspectives. This area covers four core techniques from project management practice and one technique specific to AI projects.</p>
 
 ## Four core techniques
 
@@ -57,6 +57,22 @@ hide:
 <p class="meta"><b>When:</b> plan ready, before signing</p>
 
 [Details :octicons-arrow-right-24:](#pre-mortem){ .stretch .more }
+</div>
+
+</div>
+
+Projects with an AI component get one more technique, specific to AI:
+
+<div class="cards" style="grid-template-columns: 1fr;" markdown>
+
+<div class="card good" markdown>
+<span class="icon">:material-flask-outline:</span>
+<span class="kicker">AI-specific technique</span>
+<p class="title">Real-data spike</p>
+
+<p class="meta"><b>Best for:</b> AI components with a quality target and unknown data &nbsp;·&nbsp; <b>Strength:</b> produces evidence, not opinions &nbsp;·&nbsp; <b>Limitation:</b> costs time; a small sample is indicative, not a guarantee &nbsp;·&nbsp; <b>When:</b> before committing to a fixed price</p>
+
+[Details :octicons-arrow-right-24:](#real-data-spike){ .stretch .more }
 </div>
 
 </div>
@@ -152,6 +168,42 @@ Its main advantage is psychological. In a normal planning meeting people hesitat
 !!! warning "Watch out for"
     It only works if people feel safe to speak. The facilitator, often the project manager, should take part as an equal and must not defend the plan during the session.
 
+## AI-specific technique: real-data spike { #real-data-spike }
+
+**What it is.** Before committing to a price, the team runs a short, time-boxed experiment: it tries the planned AI approach (model, prompts, data pipeline) on a **sample of the client's real data** and measures the result against the quality target. The goal is not to build the solution but to learn what can go wrong. Unlike workshop techniques, which collect opinions, a spike produces **evidence**.
+
+!!! note "Where this technique comes from"
+    It is not a named technique in the PMBOK® Guide or PRINCE2®. It combines two established ideas:
+
+    - **The agile spike** (from Extreme Programming, also used in Scrum and SAFe®): a time-boxed piece of research whose purpose is to reduce uncertainty, for example the risk of a technical approach or the unreliability of an estimate.
+    - **AI evaluation guidance**, such as the **NIST AI Risk Management Framework (AI RMF 1.0)**. Its MEASURE function calls for measuring AI systems before deployment in conditions similar to the expected use, because AI performance depends directly on the quality and representativeness of the data.
+
+**Risks it typically reveals**
+
+| What the spike shows | Risk it reveals |
+| --- | --- |
+| Missing fields, inconsistent formats, poor scans | Data quality is lower than assumed in the estimate |
+| Accuracy well below the target | The quality threshold may not be reachable at this price |
+| Ambiguous or unusual inputs that the model gets wrong | Edge cases will need far more effort than planned |
+| Client experts disagree on what the correct answer is | Acceptance will be disputed without an agreed evaluation set |
+| Cost per request higher than assumed | Usage costs will eat the margin |
+| Slow responses | Performance requirements may not be met |
+
+**How to run it**
+
+1. **Define one question** the spike must answer, e.g. *"Can we reach 90% correct answers on this type of document?"*
+2. **Agree the time box** (typically a few days to two weeks) and who pays for it. It is often run as a short paid discovery phase.
+3. **Get a sample of real data**, anonymised if needed. Include hard and unusual cases on purpose, not only clean examples.
+4. **Build a small evaluation set**: inputs with expected outputs agreed with a client expert. A few dozen good examples are enough to start.
+5. **Run the simplest workable approach** and measure quality, cost per request and response time.
+6. **Record every surprise as a risk** (cause → risk → effect). Feed the results into the [assumption analysis](#assumption-analysis) and the SOW, for example as the agreed quality threshold and data requirements.
+
+!!! success "When to use it"
+    Before committing to a fixed price for any AI component, especially when the client expects a specific accuracy or when nobody has yet seen the real data.
+
+!!! warning "Watch out for"
+    A spike on clean, hand-picked data creates false confidence, which is worse than no spike at all. Results from a small sample are indicative, not a guarantee: say so in the SOW. Keep the time box strict and treat the spike code as throwaway.
+
 ## Other techniques worth knowing { #other-techniques }
 
 The four techniques above cover most needs. The PMBOK® Guide lists several others that complement them:
@@ -164,21 +216,10 @@ The four techniques above cover most needs. The PMBOK® Guide lists several othe
 | **SWOT analysis** | Looks at strengths, weaknesses, opportunities and threats; helpful for finding opportunities, not only threats. |
 | **Root cause analysis** | Looks behind a visible problem to its underlying causes, which often reveals further risks. |
 
-## A practical sequence
-
-For a fixed-price project, this order works well:
-
-<div class="timeline">
-<div><b>Pre-sales and estimation</b><span>Assumption analysis while building the estimate, then a checklist pass so nothing obvious is missed.</span></div>
-<div><b>Before signing</b><span>A pre-mortem with the people who will deliver the project.</span></div>
-<div><b>Kick-off</b><span>Brainstorming with the full team, and the client where possible, to add project-specific risks.</span></div>
-<div><b>During delivery</b><span>A short identification round at every major change, new phase or sprint review.</span></div>
-</div>
-
-Whatever the technique, the output is the same: risks written as cause → risk → effect, recorded in the risk register and ready for [assessment](what-is-risk.md#2-assess).
-
 ## Further reading
 
 - **PMBOK® Guide** (Project Management Institute): the *Identify Risks* process and its tools and techniques.
 - **Gary Klein, "Performing a Project Premortem"**, Harvard Business Review, September 2007.
 - **PRINCE2®**: the *Identify* step of the risk management procedure.
+- **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)**: the MEASURE function on testing and evaluating AI systems.
+- **SAFe®**: the article on spikes, on using time-boxed research to reduce technical risk.
