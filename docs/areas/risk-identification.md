@@ -1,7 +1,7 @@
 
 # Risk identification
 
-<p class="lead"><strong>Risk identification is the first step of the <a href="what-is-risk.md#cycle">risk management cycle</a>.</strong> Its goal is a list of risks that is as complete as possible, with each risk described clearly enough to be assessed. No single technique finds everything, so good practice is to combine several techniques and involve people with different perspectives. This area covers four core techniques from project management practice and one technique specific to AI projects.</p>
+<p class="lead"><strong>Risk identification is the first step of the <a href="what-is-risk.md#cycle">risk management cycle</a>.</strong> Its goal is a list of risks that is as complete as possible, with each risk described clearly enough to be assessed. No single technique finds everything, so good practice is to combine several techniques and involve people with different perspectives. This area covers four core techniques from project management practice and one technique specific to AI-first delivery.</p>
 
 ## Four core techniques
 
@@ -57,18 +57,18 @@
 
 </div>
 
-Projects with an AI component get one more technique, specific to AI:
+AI-first projects get one more technique, specific to AI-first delivery:
 
 <div class="cards" style="grid-template-columns: 1fr;" markdown>
 
 <div class="card good" markdown>
 <span class="icon">:material-flask-outline:</span>
 <span class="kicker">AI-specific technique</span>
-<p class="title">Real-data spike</p>
+<p class="title">AI delivery spike</p>
 
-<p class="meta"><b>Best for:</b> AI components with a quality target and unknown data &nbsp;·&nbsp; <b>Strength:</b> produces evidence, not opinions &nbsp;·&nbsp; <b>Limitation:</b> costs time; a small sample is indicative, not a guarantee &nbsp;·&nbsp; <b>When:</b> before committing to a fixed price</p>
+<p class="meta"><b>Best for:</b> testing how much AI really speeds up delivery on this project &nbsp;·&nbsp; <b>Strength:</b> produces evidence, not opinions &nbsp;·&nbsp; <b>Limitation:</b> costs time; a small slice is indicative, not a guarantee &nbsp;·&nbsp; <b>When:</b> before committing to a fixed price</p>
 
-[Details :octicons-arrow-right-24:](#real-data-spike){ .stretch .more }
+[Details :octicons-arrow-right-24:](#ai-delivery-spike){ .stretch .more }
 </div>
 
 </div>
@@ -102,7 +102,7 @@ Projects with an AI component get one more technique, specific to AI:
 | Client | Slow decisions; unavailable stakeholders; changing priorities |
 | Contract | Vague acceptance criteria; penalties; unclear scope boundaries |
 | Suppliers | Third-party delays; licence or pricing changes |
-| Data and AI | Data access and quality; model quality on real data; usage costs |
+| AI-first delivery | Productivity assumed in the price not reached; hallucinated or insecure generated code; review and testing capacity; AI tool dependency and costs; client restrictions on AI tools |
 
 **How to run it**
 
@@ -129,13 +129,14 @@ Projects with an AI component get one more technique, specific to AI:
 1. Collect assumptions from the estimate, plan, proposal and SOW. Look for phrases like *"the client will provide…"*, *"we assume that…"*, *"it is expected that…"*. Ask estimators for the assumptions they made but did not write down.
 2. For each assumption, rate **how confident** you are that it is true and **how much it would hurt** if it were false.
 3. Low confidence and high impact → record it as a risk and plan a response.
-4. Decide how to **validate** the most important assumptions early: a question to the client, a technical spike, a data sample.
+4. Decide how to **validate** the most important assumptions early: a question to the client, a technical spike, a pilot with the AI tools.
 5. Write the remaining assumptions **explicitly into the SOW or contract**, so that if one proves false there is a basis for a change request.
 
 | Assumption | Confidence | Impact if false | Action |
 | --- | --- | --- | --- |
-| The client provides a test environment in week 1 | Medium | High: testing and integration slip | Risk + SOW clause with a date |
-| The client's data is available and clean enough to use | Low | High: rework, model quality below target | Risk + validate on a data sample before pricing |
+| AI agents will cut development effort by 50% on this codebase | Low | High: effort exceeds the fixed budget | Risk + validate with an AI delivery spike before pricing |
+| The client allows the use of our AI tools on its code | Medium | High: productivity assumed in the price disappears | Risk + SOW clause |
+| Business requirements will be agreed and signed off by week 2 | Medium | High: agents build the wrong thing, rework | Risk + SOW clause with a date |
 | Users work in English only | High | Low | SOW clause |
 
 !!! success "When to use it"
@@ -164,41 +165,42 @@ Its main advantage is psychological. In a normal planning meeting people hesitat
 !!! warning "Watch out for"
     It only works if people feel safe to speak. The facilitator, often the project manager, should take part as an equal and must not defend the plan during the session. Research from 2021 adds one caution: a pre-mortem can make people blame external factors, such as the client or suppliers. Ask the team explicitly for causes within its own control as well.
 
-## AI-specific technique: real-data spike { #real-data-spike }
+## AI-specific technique: AI delivery spike { #ai-delivery-spike }
 
-**What it is.** Before committing to a price, the team runs a short, time-boxed experiment: it tries the planned AI approach (model, prompts, data pipeline) on a **sample of the client's real data** and measures the result against the quality target. The goal is not to build the solution but to learn what can go wrong. Unlike workshop techniques, which collect opinions, a spike produces **evidence**.
+**What it is.** Before committing to a fixed price, the team runs a short, time-boxed pilot: it builds a **small but representative slice of the real scope** with the planned AI tools and way of working, on the client's real codebase and requirements where possible, and **measures** how fast and how well the work really goes. The goal is not to deliver the slice but to test the assumptions behind the price. Unlike workshop techniques, which collect opinions, a spike produces **evidence**.
+
+!!! note "Why measuring beats assuming"
+    People consistently overestimate how much AI speeds them up. In a 2025 randomised controlled trial by the research group METR, experienced developers expected AI tools to make them about 24% faster. On their real projects they were 19% **slower**, and afterwards they still believed AI had sped them up. Tools have improved since, and other teams report large gains, so the lesson is not that AI is slow. The lesson is that **the speed-up on a given project must be measured, not assumed**.
 
 !!! note "Where this technique comes from"
-    It is not a named technique in the PMBOK® Guide or PRINCE2®. It combines two established ideas:
-
-    - **The agile spike** (from Extreme Programming, also used in Scrum and SAFe®): a time-boxed piece of research whose purpose is to reduce uncertainty, for example the risk of a technical approach or the unreliability of an estimate.
-    - **AI evaluation guidance**, such as the **NIST AI Risk Management Framework (AI RMF 1.0)**. Its MEASURE function calls for measuring AI systems before deployment in conditions similar to the expected use, because AI performance depends directly on the quality and representativeness of the data.
+    It is not a named technique in the PMBOK® Guide or PRINCE2®. It applies the **agile spike** (from Extreme Programming, also used in Scrum and SAFe®), a time-boxed piece of research whose purpose is to reduce uncertainty, for example the risk of a technical approach or the unreliability of an estimate, to the biggest uncertainty of AI-first delivery: how well the AI will work on this particular project.
 
 **Risks it typically reveals**
 
 | What the spike shows | Risk it reveals |
 | --- | --- |
-| Missing fields, inconsistent formats, poor scans | Data quality is lower than assumed in the estimate |
-| Accuracy well below the target | The quality threshold may not be reachable at this price |
-| Ambiguous or unusual inputs that the model gets wrong | Edge cases will need far more effort than planned |
-| Client experts disagree on what the correct answer is | Acceptance will be disputed without an agreed evaluation set |
-| Cost per request higher than assumed | Usage costs will eat the margin |
-| Slow responses | Performance requirements may not be met |
+| The slice took far longer than the AI-based estimate | Productivity assumed in the price will not be reached |
+| Agents misread vague requirements and built the wrong thing | Requirements are not specific enough for AI-first delivery |
+| Generated code calls functions or packages that do not exist | Hallucinations will need systematic checks |
+| The same specification produced different code on each run | Non-determinism will complicate consistency and testing |
+| Reviewers could not keep up with the generated code | Code review and testing will become the bottleneck |
+| Security scans flagged issues in generated code | Extra security review is needed and must be priced in |
+| The client's environment or policies block the AI tools | The AI-first approach may not be allowed at all |
 
 **How to run it**
 
-1. **Define one question** the spike must answer, e.g. *"Can we reach 90% correct answers on this type of document?"*
+1. **Define one question** the spike must answer, e.g. *"Can we deliver a typical feature with AI agents at least 30% faster than without them, at acceptable quality?"*
 2. **Agree the time box** (typically a few days to two weeks) and who pays for it. It is often run as a short paid discovery phase.
-3. **Get a sample of real data**, anonymised if needed. Include hard and unusual cases on purpose, not only clean examples.
-4. **Build a small evaluation set**: inputs with expected outputs agreed with a client expert. A few dozen good examples are enough to start.
-5. **Run the simplest workable approach** and measure quality, cost per request and response time.
-6. **Record every surprise as a risk** (cause → risk → effect). Feed the results into the [assumption analysis](#assumption-analysis) and the SOW, for example as the agreed quality threshold and data requirements.
+3. **Pick a representative slice**: a typical feature from the real backlog, including the messy parts (integration, legacy code, unclear rules), not the easiest task.
+4. **Use the real way of working**: the same AI tools, specifications, code review and tests you plan to use in delivery.
+5. **Measure** effort, rework, review time, defects and security findings, and compare them with the assumptions in the estimate.
+6. **Record every surprise as a risk** (cause → risk → effect). Feed the results into the [assumption analysis](#assumption-analysis), the estimate and the SOW.
 
 !!! success "When to use it"
-    Before committing to a fixed price for any AI component, especially when the client expects a specific accuracy or when nobody has yet seen the real data.
+    Before committing to a fixed price that assumes significant AI productivity, especially on an unfamiliar codebase, technology or domain, or when the client has not yet confirmed which AI tools are allowed.
 
 !!! warning "Watch out for"
-    A spike on clean, hand-picked data creates false confidence, which can be worse than no spike at all. Results from a small sample are indicative, not a guarantee: say so in the SOW. Keep the time box strict and treat the spike code as throwaway.
+    A spike on the easiest, cleanest task creates false confidence, which can be worse than no spike at all. Results from a small slice are indicative, not a guarantee: say so in the SOW. Keep the time box strict and treat the spike code as throwaway.
 
 ## Other techniques worth knowing { #other-techniques }
 
@@ -217,5 +219,5 @@ The four techniques above cover most needs. The PMBOK® Guide lists several othe
 - **PMBOK® Guide** (Project Management Institute): the *Identify Risks* process and its tools and techniques.
 - **Gary Klein, "Performing a Project Premortem"**, Harvard Business Review, September 2007.
 - **PRINCE2®**: the *Identify* step of the risk management procedure.
-- **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)**: the MEASURE function on testing and evaluating AI systems.
+- **METR, ["Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)** (2025): a randomised controlled trial of AI tools on real projects.
 - **SAFe® (Scaled Agile Framework), ["Spikes"](https://scaledagileframework.com/spikes/)**: on using time-boxed research to reduce technical risk and make estimates more reliable.

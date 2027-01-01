@@ -10,7 +10,7 @@
 <div><b>Find the problem</b><span>Together with a business owner they pick one problem worth solving, often before there is a written specification.</span></div>
 <div><b>Build early</b><span>Instead of asking for requirements, they build a working version quickly and put it in front of users.</span></div>
 <div><b>Ship and iterate</b><span>They deploy into the client's systems, test on real cases, measure results and improve in short cycles.</span></div>
-<div><b>Hand over and feed back</b><span>They hand over a system the client can run, and feed what they learned back into the provider's product or platform.</span></div>
+<div><b>Hand over and share feedback</b><span>They hand over a system the client can run, and pass what they learned as feedback to the provider's product or platform team.</span></div>
 </div>
 
 Three features make FDE different from other models:
@@ -54,7 +54,7 @@ Three features make FDE different from other models:
 - **Vague scope** leads to disputes about what is in and out.
 - **Change requests** become a constant negotiation.
 - **Acceptance disputes**, especially with non-deterministic AI output.
-- **Hidden assumptions** in the price, such as data quality or client availability.
+- **Hidden assumptions** in the price, such as the expected AI productivity or client availability.
 </div>
 
 <div class="card assume" markdown>

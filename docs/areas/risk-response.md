@@ -65,55 +65,55 @@ Positive risks (opportunities) have their own strategies, which mirror those for
 
 The best way to see the difference between the strategies is to apply all four to the same risk. Take one of the typical risks from the [risk assessment](risk-assessment.md) matrix:
 
-!!! danger "Sample risk: R5 Model quality on real data below the SOW threshold"
-    **Because** the proof of concept was built on a small, curated data sample (**cause**), **there is a risk that** the model's accuracy on the client's production data falls below the 90% threshold written into the SOW (**risk**), **which would** block acceptance and force weeks of extra tuning at the vendor's cost (**effect**).
+!!! danger "Sample risk: R2 AI productivity assumed in the price is not reached"
+    **Because** the fixed price assumes that AI agents will cut development effort by 50%, based on results from earlier, simpler projects (**cause**), **there is a risk that** the real productivity gain on this client's legacy codebase is much lower (**risk**), **which would** push effort well over the fixed budget and erase the margin (**effect**).
 
-    Probability 3 · Impact 5 · Score **15 (high)** · See [R5 on the matrix](risk-assessment.md#r5)
+    Probability 4 · Impact 5 · Score **20 (critical)** · See [R2 on the matrix](risk-assessment.md#r2)
 
 <div class="cards two" markdown>
 
 <div class="card risk" markdown>
 <span class="kicker">Avoid</span>
-<p class="title">Remove the guarantee from the fixed price</p>
+<p class="title">Do not build unproven AI savings into the price</p>
 
-Split the contract: a short, paid **discovery phase** establishes what accuracy is achievable on real data, and only then is the fixed price for delivery agreed. Alternatively, the fixed price covers building and evaluating the solution, not a guaranteed accuracy figure.
+Price the fixed part on productivity that has already been **proven on similar work**, and treat any further AI gain as upside. Alternatively, split the deal: a short, paid **pilot phase** measures the real gain on this codebase, and only then is the fixed price for delivery agreed.
 
-<p class="meta"><b>Effect:</b> the risk disappears from the fixed price · <b>Cost:</b> harder sale; the client must accept a two-step deal</p>
+<p class="meta"><b>Effect:</b> the risk disappears from the fixed price · <b>Cost:</b> a higher first price or a two-step deal that is harder to sell</p>
 </div>
 
 <div class="card assume" markdown>
 <span class="kicker">Transfer</span>
-<p class="title">Move the data risk to the party that owns the data</p>
+<p class="title">Share the risk with the client in the contract</p>
 
-Write into the SOW that accuracy is measured on a **labelled evaluation set provided and approved by the client**, that the client is responsible for the quality of the data it supplies, and that the price is **re-negotiated** if production data differs materially from the sample.
+State the **assumptions behind the price** in the SOW: access to the codebase, the AI tools the client allows, requirements signed off by a set date. If the client restricts the tools or the requirements arrive late, a **change request** applies. A **gain-share** model can split both the savings and the shortfall between the parties.
 
-<p class="meta"><b>Effect:</b> the vendor no longer pays for bad data · <b>Cost:</b> negotiation effort; the client may push back</p>
+<p class="meta"><b>Effect:</b> the vendor no longer pays for causes it does not control · <b>Cost:</b> negotiation effort; the client may push back</p>
 </div>
 
 <div class="card blue" markdown>
 <span class="kicker">Mitigate</span>
 <p class="title">Lower the probability and the impact</p>
 
-Run a [real-data spike](risk-identification.md#real-data-spike) before signing; build the evaluation set in week one and track accuracy every week; add a **human review step** for low-confidence answers so that errors do not reach users.
+Run an [AI delivery spike](risk-identification.md#ai-delivery-spike) on a representative slice before signing. In delivery, invest in precise **specifications** for the agents, strong automated tests and a clear review process, and **measure productivity every sprint** against the plan.
 
-<p class="meta"><b>Effect:</b> probability 3 → 2, impact 5 → 4 · <b>Cost:</b> a few days of spike work; human review adds running cost</p>
+<p class="meta"><b>Effect:</b> probability 4 → 2, impact 5 → 4 · <b>Cost:</b> a few days of spike work; more effort on specifications and tests</p>
 </div>
 
 <div class="card good" markdown>
 <span class="kicker">Accept (actively)</span>
 <p class="title">Take the risk, with money and a plan set aside</p>
 
-Keep the threshold, but add a **contingency reserve** of three weeks of tuning work to the price, sized from the risk's expected monetary value. Prepare a **contingency plan**: if accuracy is below 85% at the mid-project checkpoint, switch to a stronger model and improve retrieval.
+Keep the AI-based price, but add a **contingency reserve** of four weeks of extra engineering effort, sized from the risk's expected monetary value. Prepare a **contingency plan**: if measured productivity is below 70% of the plan by sprint 3, add an experienced engineer and focus the agents on the parts of the code where they work well.
 
 <p class="meta"><b>Effect:</b> the risk stays, but its cost is covered · <b>Cost:</b> a higher, less competitive price</p>
 </div>
 
 </div>
 
-**What a good response looks like in practice:** strategies are usually **combined**. A sensible plan for this risk would be to *mitigate* (spike and weekly evaluation), *transfer* the data-quality part through the SOW, and *actively accept* what is left with a smaller contingency reserve. *Avoid* is the right choice when the client insists on a guaranteed figure but refuses to share real data before signing.
+**What a good response looks like in practice:** strategies are usually **combined**. A sensible plan for this risk would be to *mitigate* (spike before signing, measurement every sprint), *transfer* the parts the vendor does not control through the SOW, and *actively accept* what is left with a smaller contingency reserve. *Avoid* is the right choice when the codebase is unknown and the client will not allow a pilot before signing.
 
 !!! warning "Watch the side effects"
-    Every response changes the picture. The part of the risk that remains after the response is the **residual risk**. A new risk created by the response is a **secondary risk**: here, human review reduces the quality risk but raises the client's running costs, which may become an issue at handover. Both go back into the register.
+    Every response changes the picture. The part of the risk that remains after the response is the **residual risk**. A new risk created by the response is a **secondary risk**: here, a stricter review process reduces the risk of poor-quality code but also eats part of the AI speed-up, which makes the productivity target harder to reach. Both go back into the register.
 
 ## Contingency plan, fallback plan and reserves
 
@@ -121,11 +121,11 @@ These terms are often mixed up:
 
 | Term | What it is | Example for the sample risk |
 | --- | --- | --- |
-| **Trigger** | An early warning sign, agreed in advance, that tells you to act | Accuracy below 85% at the mid-project checkpoint |
-| **Contingency plan** | A prepared response, carried out **only if** the trigger fires | Switch to a stronger model and improve retrieval |
+| **Trigger** | An early warning sign, agreed in advance, that tells you to act | Measured productivity below 70% of the plan by sprint 3 |
+| **Contingency plan** | A prepared response, carried out **only if** the trigger fires | Add an experienced engineer and focus the agents where they work well |
 | **Fallback plan** | Plan B, used if the contingency plan does not work | Agree a narrower scope with the client through a change request |
 | **Workaround** | An unplanned reaction to a problem nobody prepared for | Improvised fixes when an unlisted risk occurs |
-| **Contingency reserve** | Time or money for **known** risks in the register (known unknowns) | Three weeks of tuning work in the price |
+| **Contingency reserve** | Time or money for **known** risks in the register (known unknowns) | Four weeks of extra engineering effort in the price |
 | **Management reserve** | Time or money for **unknown** risks not in the register (unknown unknowns) | Held by management, released only with approval |
 
 The difference between a contingency plan and a workaround is preparation: a contingency plan is decided calmly in advance, with a trigger and a budget; a workaround is decided under pressure, after the damage has started.
@@ -135,7 +135,7 @@ The difference between a contingency plan and a workaround is preparation: a con
 Every significant risk needs **one named risk owner**: the person accountable for watching the risk and making sure the response happens.
 
 - **One person, not a team.** "The team owns it" means nobody does.
-- **Closest to the risk, with enough authority** to act on it. Data-quality risks may be owned by the client's data lead; model-quality risks by the AI tech lead.
+- **Closest to the risk, with enough authority** to act on it. Requirements risks may be owned by the business analyst or the client's product owner; productivity risks by the delivery lead.
 - **Owner is not the same as doer.** The owner can delegate individual actions to **action owners**, but stays accountable for the result.
 - **The owner watches the trigger** and starts the contingency plan when it fires, without waiting for the next status meeting.
 

@@ -103,7 +103,7 @@ None of these items can be spotted in a vacuum. Each one needs a reference point
 | **Dependency** | **A map of the work and its inputs**: who delivers what, to whom and by when | You only see what the project relies on once the sequence of work and the external inputs are laid out. |
 
 !!! example "In AI-first fixed-price projects"
-    The reference point most often missing is the one for risks: **clear objectives**. The objective of an AI solution is often vague ("the assistant should answer well"). Until there is a measurable target, such as a quality threshold on an agreed evaluation set, the biggest risks of the project cannot even be named properly.
+    The reference point most often missing is the one for risks: **clear objectives and requirements**. When AI agents write most of the code, they build exactly what they are told, quickly. Vague business requirements ("the system should handle orders smoothly") no longer cost a developer a day of questions; they produce a lot of working code that does the wrong thing. Until the requirements and acceptance criteria are specific, the biggest risks of the project cannot even be named properly.
 
 ### Risks can be positive too
 
@@ -124,7 +124,7 @@ A risk written as one word ("staffing", "data") cannot be assessed or managed. D
 The cause is a fact today, the risk is the uncertain event, and the effect is what happens to the objectives. Written this way, the risk shows **where you can act**: remove the **cause** (share knowledge from day one, so the project no longer depends on one person), make the **event** less likely (keep the developer engaged), or soften the **effect** (a time buffer and a plan to onboard a replacement).
 
 !!! example "In AI-first fixed-price projects"
-    Fixed price moves most of the risk to the vendor: every unvalidated assumption in the estimate becomes the vendor's cost if it turns out false. AI adds its own uncertainty, such as model quality on real data, data access and usage costs. That is why assumptions deserve particular attention here, and why it pays to write them explicitly into the SOW.
+    Fixed price moves most of the risk to the vendor: every unvalidated assumption in the estimate becomes the vendor's cost if it turns out false. AI-first delivery adds its own assumptions, above all **how much faster the AI will make the team**. It also adds its own uncertainty: AI agents can **hallucinate** (produce code or facts that look right but are wrong) and can give **different outputs for the same input**. That is why assumptions deserve particular attention here, and why it pays to write them explicitly into the SOW.
 
 ## The risk management cycle { #cycle }
 
