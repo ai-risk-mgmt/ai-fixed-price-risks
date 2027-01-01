@@ -273,3 +273,43 @@ a.card:hover {
 .md-typeset .sticky-table th:nth-child(5) { width: 11%; }
 .md-typeset .sticky-table th:nth-child(6) { width: 45%; }
 .md-typeset .sticky-table td:nth-child(1), .md-typeset .sticky-table th:nth-child(5) { white-space: nowrap; }
+
+/* ---------- Lesson 14: attack map, stats, check table ---------- */
+.amap { display: flex; align-items: stretch; gap: 8px; margin: 1.4em 0 1.8em; }
+.amap-stage { flex: 1; position: relative; border: 1px solid var(--md-default-fg-color--lightest); border-top: 4px solid var(--accent);
+  border-radius: 14px; padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--md-default-bg-color); }
+.amap-stage b { font-size: .9rem; }
+.amap-stage small { font-size: .7rem; color: var(--md-default-fg-color--light); line-height: 1.45; flex: 1; }
+.amap-no { font-size: .65rem; font-weight: 700; color: var(--accent); letter-spacing: .06em; }
+.md-typeset .amap-tag { margin-top: 8px; align-self: flex-start; font-size: .68rem; font-weight: 700; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 3px 9px; border-radius: 99px; text-decoration: none; }
+.md-typeset .amap-tag:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.amap-arrow { display: flex; align-items: center; color: var(--md-default-fg-color--light); font-size: 1.2rem; }
+@media (max-width: 760px) { .amap { flex-direction: column; } .amap-arrow { justify-content: center; transform: rotate(90deg); } }
+
+.attack-head { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: stretch; margin: 1em 0 1.2em; }
+.md-typeset .attack-head .in-short { margin: 0; padding: 16px 18px; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--accent) 7%, transparent); font-size: .85rem; line-height: 1.65; }
+.attack-head .stat { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--md-default-fg-color--lightest); display: flex; flex-direction: column; gap: 4px; }
+.attack-head .stat .num { font-size: 1.9rem; font-weight: 800; line-height: 1.1; color: var(--accent); letter-spacing: -.02em; }
+.attack-head .stat .txt { font-size: .72rem; line-height: 1.5; color: var(--md-default-fg-color--light); }
+.attack-head .stat em { font-style: normal; opacity: .85; }
+@media (max-width: 760px) { .attack-head { grid-template-columns: 1fr; } }
+.card ul { margin: .4em 0 0; padding-left: 1.1em; }
+.md-typeset .card ul li { font-size: .78rem; line-height: 1.55; margin-bottom: .35em; }
+
+.check-table table:not([class]) { font-size: .74rem; }
+.check-table table:not([class]) td:not(:first-child) { text-align: center; font-size: 1rem; color: var(--c-risk); }
+.check-table table:not([class]) th:not(:first-child) { text-align: center; font-size: .68rem; }
+.md-typeset .meta-note { font-size: .72rem; color: var(--md-default-fg-color--light); margin-top: -.6em; }
+.md-typeset .meta-note::first-letter { color: var(--c-risk); }
+.check-table table:not([class]) { table-layout: fixed; width: 100%; display: table; }
+.check-table table:not([class]) th:first-child, .check-table table:not([class]) td:first-child { width: 34%; }
+.check-table table:not([class]) th, .check-table table:not([class]) td { padding: .7em .5em; vertical-align: middle; }
+.check-table td small { color: var(--md-default-fg-color--light); font-weight: 400; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; border: 2px solid var(--c-risk); }
+.dot.full { background: var(--c-risk); }
+.dot.half { background: linear-gradient(90deg, var(--c-risk) 50%, transparent 50%); }
+.md-typeset .meta-note::first-letter { color: inherit; }
+.timeline.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .timeline.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

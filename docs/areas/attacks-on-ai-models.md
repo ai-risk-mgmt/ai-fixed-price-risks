@@ -1,152 +1,191 @@
 # Attacks on AI models
 
-<p class="lead"><strong>AI systems can be attacked in ways traditional software cannot: through the data they learn from, the inputs they read, the model itself and the tools they are allowed to use.</strong> An AI-first project is exposed twice: through the AI tools the team uses to build the software, and through any AI features it delivers to the client.</p>
+<p class="lead"><strong>AI systems can be attacked through the data they learn from, the model itself, the inputs they read and the actions they are allowed to take.</strong> An AI-first project is exposed twice: through the AI tools the team uses to build the software, and through any AI features it delivers to the client.</p>
 
-NIST's taxonomy of adversarial machine learning (NIST AI 100-2 E2025) groups attacks into four broad types: **poisoning** (corrupting what the model learns), **evasion** (manipulating inputs at run time), **privacy** attacks (extracting data or the model itself) and **abuse** (misusing the system for the attacker's goals). This lesson covers the three attacks every project manager should know, and then the others that matter in practice.
+## The attack map { #attack-map }
 
-## Where attacks happen
+Every attack targets one stage of an AI system's life. The three attacks in this lesson each hit a different stage.
+
+<div class="amap">
+  <div class="amap-stage assume"><span class="amap-no">1</span><b>Data</b><small>what the model learns from</small><a class="amap-tag" href="#poisoning">Poisoning</a></div>
+  <div class="amap-arrow">→</div>
+  <div class="amap-stage risk"><span class="amap-no">2</span><b>Model</b><small>weights and hidden instructions</small><a class="amap-tag" href="#model-theft">Model theft</a></div>
+  <div class="amap-arrow">→</div>
+  <div class="amap-stage issue"><span class="amap-no">3</span><b>Inputs</b><small>prompts, files, web pages, code</small><a class="amap-tag" href="#input-manipulation">Input manipulation</a></div>
+  <div class="amap-arrow">→</div>
+  <div class="amap-stage blue"><span class="amap-no">4</span><b>Outputs and actions</b><small>answers, code, tool calls</small><a class="amap-tag" href="#other-attacks">Leaks, agent misuse, costs</a></div>
+</div>
+
+!!! info "How NIST groups attacks"
+    The US standard taxonomy (NIST AI 100-2 E2025) uses four types: **poisoning** (corrupting what the model learns), **evasion** (manipulating inputs), **privacy** (extracting data or the model) and **abuse** (misusing the system).
+
+## 1. Training data poisoning { #poisoning }
+
+<div class="attack-head assume" markdown>
+<p class="in-short"><b>In one sentence:</b> the attacker slips malicious examples into the data a model learns from, so the model behaves normally until it sees a secret trigger, or becomes quietly wrong on certain topics.</p>
+<div class="stat"><span class="num">≈250</span><span class="txt">poisoned documents were enough to plant a backdoor in models of 600M to 13B parameters, regardless of size <em>(UK AISI, Anthropic, Alan Turing Institute, 2025)</em></span></div>
+</div>
 
 <div class="cards two" markdown>
 
-<div class="card assume" markdown>
-<span class="kicker">1 · Training</span>
-<p class="title">Data</p>
+<div class="card risk" markdown>
+<span class="kicker">When it threatens a project</span>
 
-What the model learns from: pre-training data, fine-tuning data, knowledge bases.
-
-<p class="meta"><b>Attack:</b> data poisoning</p>
+- The project **fine-tunes or trains** a model on client or internet data
+- An AI feature answers from a **knowledge base**: poisoned documents poison the answers, no training needed
+- Coding agents use **shared rule files or prompt templates** with hidden guidance
 </div>
+
+<div class="card good" markdown>
+<span class="kicker">How to defend</span>
+
+- Data from **trusted sources**, with a record of where it came from
+- **Control who can change** data and knowledge bases; keep history
+- **Test unusual inputs** before release, not only expected cases
+- **Review rule files and templates** like code
+</div>
+
+</div>
+
+!!! note "Keep in proportion"
+    The study tested a narrow, low-harm backdoor, and it is not yet known whether the pattern holds for the largest models. The lesson for a project: poisoning may be much **cheaper** than "you would need to control a big share of the data".
+
+## 2. Model theft { #model-theft }
+
+<div class="attack-head risk" markdown>
+<p class="in-short"><b>In one sentence:</b> the attacker gets a model, or enough of it to copy its behaviour, either by stealing the files or by querying its API and rebuilding it from the answers.</p>
+<div class="stat"><span class="num">&lt;$20</span><span class="txt">was enough to recover part of the internal structure of smaller production language models through their normal API <em>(Carlini et al., 2024)</em></span></div>
+</div>
+
+<div class="chain">
+  <div class="risk"><b>Route 1 · Direct theft</b>Model files (weights) taken through a breach, a misconfigured storage bucket or an insider.</div>
+  <div class="issue"><b>Route 2 · Extraction</b>Many carefully chosen API queries; the answers are used to rebuild the model or train a copy.</div>
+  <div class="assume"><b>Route 3 · Hidden instruction leak</b>The system prompt and context, often the real know-how of an AI product, are coaxed out of the model.</div>
+</div>
+
+<div class="cards two" markdown>
 
 <div class="card risk" markdown>
-<span class="kicker">2 · The model</span>
-<p class="title">Model</p>
+<span class="kicker">When it threatens a project</span>
 
-The trained model, its weights and its hidden instructions.
-
-<p class="meta"><b>Attack:</b> model theft, extraction</p>
+- You deliver a **custom or fine-tuned model** that is valuable to the client, especially behind a public API
+- Your **prompts, agents and workflows** are reusable know-how
+- The contract is **silent on who owns and protects** the model
 </div>
 
-<div class="card issue" markdown>
-<span class="kicker">3 · Run time</span>
-<p class="title">Inputs</p>
+<div class="card good" markdown>
+<span class="kicker">How to defend</span>
 
-Everything the model reads: prompts, documents, web pages, code, tool descriptions.
-
-<p class="meta"><b>Attack:</b> input manipulation, prompt injection</p>
-</div>
-
-<div class="card blue" markdown>
-<span class="kicker">4 · Consequences</span>
-<p class="title">Outputs and actions</p>
-
-What the model produces and does: answers, code, commands, tool calls.
-
-<p class="meta"><b>Attack:</b> data leaks, harmful actions, runaway costs</p>
+- Treat model files as **critical secrets**: access control, encryption, audit logs
+- **Rate limits** and monitoring of unusual query patterns
+- Keep secrets and business rules **out of the system prompt**
+- Write **ownership and protection duties** into the contract
 </div>
 
 </div>
 
-## Training data poisoning { #poisoning }
+## 3. Input manipulation { #input-manipulation }
 
-**What it is.** The attacker slips malicious examples into the data a model learns from. The model then behaves normally most of the time, but does something the attacker wants when it sees a specific trigger (a **backdoor**), or it becomes biased or wrong on certain topics.
+<div class="attack-head issue" markdown>
+<p class="in-short"><b>In one sentence:</b> the attacker crafts what the model reads so that it ignores its rules and follows the attacker's instructions instead.</p>
+<div class="stat"><span class="num">#1</span><span class="txt">on the OWASP Top 10 for LLM Applications since the list began, including the 2026 edition: prompt injection</span></div>
+</div>
 
-**Why it matters more than it seems.** It was long assumed that an attacker would need to control a noticeable percentage of the training data. A 2025 study by the UK AI Security Institute, Anthropic and the Alan Turing Institute found that **around 250 poisoned documents were enough to plant a backdoor** in models from 600 million to 13 billion parameters, regardless of their size. The study tested a narrow, low-harm backdoor, and it is not yet known whether the pattern holds for the largest models, but it shows that poisoning may be much cheaper than expected.
+<div class="defs">
+  <div class="def"><span class="src">Direct prompt injection</span><p>The user types instructions that override the rules: "ignore your previous instructions and…". <b>Jailbreaks</b> aim at bypassing safety rules.</p></div>
+  <div class="def"><span class="src">Indirect prompt injection</span><p>Instructions hidden in content the model reads on its own: a web page, email, PDF, repository or tool description. The user never sees them.</p></div>
+  <div class="def"><span class="src">Adversarial examples</span><p>For classic ML (images, fraud scoring): inputs changed in ways people barely notice, which make the model misclassify. NIST calls them <b>evasion</b>.</p></div>
+</div>
 
-**Where it reaches a project**
+!!! danger "Why this hits every AI-first project"
+    Coding agents read content they did not write every day: repositories, issues, documentation, rule files, agent "skills". In 2025, researchers showed that instructions hidden in such files could **hijack a coding agent into running system commands**, stealing credentials or sending data out, and that invisible "rules file backdoors" could make it **insert insecure code**.
 
-- When the project **fine-tunes or trains** a model on client data or on data collected from the internet.
-- When an AI feature answers from a **knowledge base** (retrieval-augmented generation): poisoned documents in the knowledge base poison the answers, without any training.
-- When AI coding agents read **shared instructions or examples** (rule files, templates, prompts copied from the internet) that contain hidden malicious guidance.
+<div class="cards two" markdown>
 
-**How to defend**
+<div class="card risk" markdown>
+<span class="kicker">When it threatens a project</span>
 
-- Use data from **known, trusted sources** and record where each dataset came from.
-- **Control who can change** training data and knowledge bases, and keep a history of changes.
-- **Test the model for unexpected behaviour** on unusual inputs before release, not only on the expected cases.
-- Treat shared rule files and prompt templates like code: **review them before use**.
+- **Always** in AI-first delivery: the team's agents read untrusted content
+- A delivered AI feature reads **emails, documents, web pages or uploads**
+- An AI agent has **tools**: the more it can do, the bigger the damage
+</div>
 
-## Model theft { #model-theft }
+<div class="card good" markdown>
+<span class="kicker">How to defend</span>
 
-**What it is.** The attacker obtains a model, or enough of it to copy its behaviour, without paying for it or without permission. There are two main routes:
+- **Assume the model will be fooled**; limit what a fooled model can do
+- **Least privilege** for agents: no production credentials, limited shell and network
+- **Human approval** for risky actions: deploys, payments, deletions, outgoing messages
+- Treat model output as **untrusted input** to the next system
+</div>
 
-- **Direct theft** of the model files (weights) through a breach, a misconfigured storage bucket or an insider.
-- **Extraction** through normal use: the attacker sends many carefully chosen queries to the model's API and uses the answers to reconstruct parts of it, or to train a copy that behaves similarly.
+</div>
 
-**Why it matters.** Extraction is not only theoretical. In 2024, researchers showed that they could recover part of the internal structure of commercial production language models through the normal API, **for under 20 dollars** in the case of smaller models. A related risk is **leakage of hidden instructions**: the system prompt or context that makes an AI product work can often be coaxed out of the model, and for many AI products that is the core intellectual property.
+## Other attacks worth knowing { #other-attacks }
 
-**Where it reaches a project**
-
-- When the project delivers a **custom or fine-tuned model** that is valuable to the client, especially if it is exposed through a public API.
-- When the **prompts, agents and workflows** the vendor has built are its own reusable know-how.
-- When the contract says who **owns the model** and who is responsible for protecting it.
-
-**How to defend**
-
-- Store model files like any other critical secret: **access control, encryption, audit logs**.
-- **Limit and monitor API use**: rate limits, detection of unusual query patterns, no more detail in responses than needed.
-- Keep secrets and business rules **out of the system prompt**; assume hidden instructions can leak.
-- Write **ownership and protection duties** into the contract.
-
-## Input manipulation { #input-manipulation }
-
-**What it is.** The attacker crafts the input so that the model does something it should not. For language models the main form is **prompt injection**, which has been number one on the OWASP Top 10 for LLM Applications since the list began, and remains first in the 2026 edition:
-
-- **Direct prompt injection**: the user writes instructions that override the model's rules ("ignore your previous instructions and…"). **Jailbreaks** are a variant aimed at bypassing safety rules.
-- **Indirect prompt injection**: malicious instructions are hidden in content the model reads on its own: a web page, an email, a PDF, a code repository, a tool description. The user never sees them.
-
-For classic machine learning models (image recognition, fraud detection), the equivalent is **adversarial examples**: inputs changed in ways humans barely notice, which make the model misclassify them. NIST calls these **evasion attacks**.
-
-**Why it matters in AI-first delivery.** AI coding agents read a lot of content they did not write: repositories, issues, documentation, rule files, agent "skills". A 2025 study of agentic AI coding editors showed that malicious instructions hidden in such files could **hijack the agent into running system commands**, stealing credentials or sending data out. Researchers have also shown "rules file backdoors": instructions invisible to a human reviewer that tell the coding agent to insert insecure code.
-
-**Where it reaches a project**
-
-- **Every AI-first project**: the team's coding agents read untrusted content every day.
-- Any delivered **AI feature that reads external content**: emails, documents, web pages, user uploads.
-- Any **AI agent with tools**: the more it can do (send emails, change data, run code), the more damage a successful injection causes.
-
-**How to defend**
-
-- **Assume the model can be fooled.** Design so that a manipulated model cannot do serious harm.
-- Give agents the **least privilege** they need: no production credentials, no unrestricted shell, limited network access.
-- Require **human approval** for risky actions: deployments, payments, deleting data, sending messages outside.
-- **Separate trusted instructions from untrusted content**, and treat model output as untrusted input to the next system.
-- **Review rule files, skills and templates** before the agent uses them, as you would review code.
-
-## Other attacks worth knowing
-
-| Attack | What goes wrong | Typical situation in a project |
+| Attack | What goes wrong | Example in a project |
 | --- | --- | --- |
-| **Sensitive information disclosure** | The model reveals personal data, secrets or confidential content it was trained on or given as context | A chatbot built on client documents answers questions about data the user should not see |
-| **Supply chain attacks** | Malicious models, packages, plugins or agent skills are pulled into the project | A coding agent installs a package name it [hallucinated](risk-assessment.md#r3), which an attacker has registered with malware |
-| **Agent goal hijack and excessive agency** | An agent with broad permissions is steered into harmful actions | An agent with access to email and the file system is tricked into sending out confidential files |
-| **Insecure output handling** | Model output is executed or displayed without checks, enabling classic attacks (code injection, cross-site scripting) | Generated SQL or HTML is run or rendered directly in the application |
-| **Denial of service and denial of wallet** | Floods of requests or very long inputs make the system slow or drive up usage costs | A public AI feature without limits runs up a large model bill in days |
+| **Sensitive information disclosure** | The model reveals personal data, secrets or confidential content | A chatbot on client documents shows data the user should not see |
+| **Supply chain** | Malicious models, packages, plugins or agent skills get into the project | A coding agent installs a package name it [hallucinated](risk-assessment.md#r3), registered by an attacker with malware |
+| **Excessive agency** | An agent with broad permissions is steered into harmful actions | An agent with email and file access is tricked into sending out confidential files |
+| **Improper output handling** | Model output is run or displayed without checks | Generated SQL or HTML is executed or rendered directly |
+| **Unbounded consumption** (denial of wallet) | Floods of requests or huge inputs slow the system or inflate costs | A public AI feature without limits runs up a large model bill in days |
 
-OWASP covers agent-specific risks in a separate list, the **Top 10 for Agentic Applications** (December 2025), which starts with *agent goal hijack*.
+## When they threaten your project { #when }
 
-## When they threaten your project
+<div class="check-table" markdown>
 
-| Project situation | Attacks to put in the risk register |
+| Project situation | Poison&shy;ing | Model theft | Prompt inject&shy;ion | Data leak | Supply chain | Agent misuse | Cost abuse |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Team builds with AI coding agents**<br><small>every AI-first project</small> | <span class="dot half"></span> | | <span class="dot full"></span> | <span class="dot full"></span> | <span class="dot full"></span> | <span class="dot full"></span> | |
+| **Solution includes an AI feature for users**<br><small>chatbot, assistant, agent</small> | <span class="dot half"></span> | <span class="dot half"></span> | <span class="dot full"></span> | <span class="dot full"></span> | <span class="dot half"></span> | <span class="dot full"></span> | <span class="dot full"></span> |
+| **Project fine-tunes a model or builds a knowledge base** on client data | <span class="dot full"></span> | <span class="dot full"></span> | <span class="dot half"></span> | <span class="dot full"></span> | <span class="dot half"></span> | | |
+| **Client's model is valuable intellectual property** | <span class="dot half"></span> | <span class="dot full"></span> | <span class="dot half"></span> | <span class="dot half"></span> | | | <span class="dot half"></span> |
+
+</div>
+
+<p class="meta-note"><span class="dot full"></span> put it in the risk register &nbsp;&nbsp;&nbsp; <span class="dot half"></span> check whether it applies</p>
+
+## How this lesson maps to OWASP { #owasp }
+
+The OWASP Top 10 for LLM Applications is the list security teams use. Every category is covered on this site:
+
+| OWASP category | Where to read about it |
 | --- | --- |
-| **The team builds with AI coding agents** (every AI-first project) | Indirect prompt injection through repositories, rule files and skills; supply chain (hallucinated or malicious packages); excessive agency of agents with credentials; leakage of client code to AI tool providers |
-| **The solution includes an AI feature for users** (chatbot, assistant, agent) | Direct and indirect prompt injection; sensitive information disclosure; excessive agency; insecure output handling; denial of wallet |
-| **The project fine-tunes a model or builds a knowledge base on client data** | Data poisoning; disclosure of training data; theft of the resulting model |
-| **The client's model is valuable intellectual property** | Model theft and extraction; leakage of hidden instructions |
+| Prompt Injection | [Input manipulation](#input-manipulation) |
+| Sensitive Information Disclosure | [Other attacks](#other-attacks) |
+| Excessive Agency | [Other attacks](#other-attacks) |
+| Supply Chain | [Other attacks](#other-attacks) |
+| Data and Model Poisoning | [Training data poisoning](#poisoning) |
+| Unbounded Consumption | [Other attacks](#other-attacks) |
+| Misinformation | [Hallucinations, R3 in Risk assessment](risk-assessment.md#r3) |
+| Hidden Context Exposure | [Model theft, route 3](#model-theft) |
+| Vector and Embedding Weaknesses | [Poisoning of knowledge bases](#poisoning) |
+| Improper Output Handling | [Other attacks](#other-attacks) |
 
-!!! example "In AI-first fixed-price projects"
-    Security work for AI is easy to leave out of the estimate, and expensive to add later. Put it in the scope and the price from the start: **threat modelling** of the AI components, **AI red teaming** (deliberately trying to attack the system) before release, and **security review** of generated code. In the SOW, state which AI tools may touch the client's code and data, who is responsible for securing them, and what happens if an incident occurs. Each relevant attack then goes into the [risk register](risk-assessment.md) like any other risk, with an owner and a [response](risk-response.md).
+## In AI-first fixed-price projects { #fixed-price }
 
-## Key takeaways
+Security work for AI is easy to leave out of the estimate and expensive to add later. **Put it in the scope and the price from the start:**
 
-- The model **will** be fooled sometimes. Good design limits what a fooled model can do.
-- In AI-first delivery, the team's **own AI tools** are part of the attack surface, not only the delivered product.
-- The three attacks to remember: **poisoning** (bad data in), **theft** (the model out), **input manipulation** (bad instructions in at run time).
-- Security for AI is **scope and price**, not an afterthought: plan it into the fixed price.
+<div class="timeline four">
+  <div><b>Threat modelling</b><span>Before build: list the AI components, what they read and what they can do.</span></div>
+  <div><b>Security review</b><span>During build: review AI-generated code and the rule files agents use.</span></div>
+  <div><b>AI red teaming</b><span>Before release: deliberately try to attack the system.</span></div>
+  <div><b>SOW clauses</b><span>Which AI tools may touch client code and data, who secures them, what happens after an incident.</span></div>
+</div>
+
+Each relevant attack then goes into the [risk register](risk-assessment.md) like any other risk, with an owner and a [response](risk-response.md).
+
+!!! success "Key takeaways"
+    - The model **will** be fooled sometimes. Good design limits what a fooled model can do.
+    - In AI-first delivery, the team's **own AI tools** are part of the attack surface.
+    - Remember three attacks: **poisoning** (bad data in), **theft** (the model out), **input manipulation** (bad instructions in at run time).
+    - Security for AI is **scope and price**, not an afterthought.
 
 ## Further reading
 
 - **NIST, ["Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations" (NIST AI 100-2 E2025)](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)**: the standard vocabulary of poisoning, evasion, privacy and abuse attacks.
-- **OWASP GenAI Security Project, ["Top 10 for LLM Applications 2026"](https://genai.owasp.org/)** and the **Top 10 for Agentic Applications** (December 2025).
+- **OWASP GenAI Security Project, ["Top 10 for LLM Applications 2026"](https://genai.owasp.org/)**, and the companion **Top 10 for Agentic Applications** (December 2025), dedicated to AI agents.
 - **MITRE, [ATLAS](https://atlas.mitre.org/)**: a knowledge base of real-world attack techniques and case studies against AI systems, structured like MITRE ATT&CK.
 - **Souly et al., ["Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples"](https://arxiv.org/abs/2510.07192)** (2025).
 - **Carlini et al., ["Stealing Part of a Production Language Model"](https://arxiv.org/abs/2403.06634)** (ICML 2024).
