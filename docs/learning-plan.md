@@ -8,8 +8,8 @@ hide:
 
 <p class="lead">The full programme in <strong>28 topics</strong> across three areas: <strong>Risk</strong>, <strong>AI-first fixed price</strong> and <strong>DevOps</strong>. Topics are published one by one; click an available topic to open it.</p>
 
-<div class="progress"><div class="progress-bar" style="width: 18%"></div></div>
-<p class="progress-label"><strong>5 of 28</strong> topics available</p>
+<div class="progress"><div class="progress-bar" style="width: 21%"></div></div>
+<p class="progress-label"><strong>6 of 28</strong> topics available</p>
 
 <div class="legend"><span class="area a-risk">Risk</span><span class="area a-fp">AI-first FP</span><span class="area a-devops">DevOps</span><span class="area a-sum">Summary</span></div>
 
@@ -28,7 +28,7 @@ hide:
 <div class="plan-row"><span class="no">11</span><div class="body"><span class="area a-devops">DevOps</span><p class="t">Continuous Integration</p><p class="l">Pipeline: build and tests; a first GitHub Actions workflow from a ready-made template</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">12</span><div class="body"><span class="area a-risk">Risk</span><p class="t">AI-first-specific risks</p><p class="l">Quality of AI-generated code, model errors, tool dependency, costs, team skills</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">13</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Security and data in AI</p><p class="l">Client data in AI tools, prompt injection, licensing and code ownership, client policies</p></div><span class="status soon">Coming soon</span></div>
-<div class="plan-row"><span class="no">14</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Attacks on AI models</p><p class="l">Training data poisoning, model theft, input manipulation; when they threaten a project</p></div><span class="status soon">Coming soon</span></div>
+<div class="plan-row live"><span class="no">14</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="areas/attacks-on-ai-models.md">Attacks on AI models</a></p><p class="l">Training data poisoning, model theft, input manipulation; when they threaten a project</p></div><span class="status live">Available</span></div>
 <div class="plan-row"><span class="no">15</span><div class="body"><span class="area a-risk">Risk</span><p class="t">FP contract risks in AI-first</p><p class="l">Promised AI savings vs real productivity; risk review of a sample SOW (fictional or anonymised)</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">16</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Risk register in practice</p><p class="l">Building a risk register from the same sample SOW</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">17</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Lessons learnt as a source of risks</p><p class="l">Capturing lessons learnt from a closed project's retrospective</p></div><span class="status soon">Coming soon</span></div>

@@ -44,6 +44,7 @@ nav:
           - Risk identification: areas/risk-identification.md
           - Risk assessment: areas/risk-assessment.md
           - Risk response: areas/risk-response.md
+          - Attacks on AI models: areas/attacks-on-ai-models.md
       - AI-first FP:
           - Forward deployed engineering: areas/forward-deployed-engineering.md
 

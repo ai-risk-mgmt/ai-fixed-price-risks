@@ -51,6 +51,16 @@ Avoid, transfer, mitigate, accept. One sample risk with four possible responses,
 [Read the topic :octicons-arrow-right-24:](areas/risk-response.md){ .stretch .more }
 </div>
 
+<div class="card risk" markdown>
+<span class="icon">:material-shield-bug-outline:</span>
+<span class="kicker">Risk · Topic 14</span>
+<p class="title">Attacks on AI models</p>
+
+Training data poisoning, model theft and input manipulation: how they work and when they threaten a project.
+
+[Read the topic :octicons-arrow-right-24:](areas/attacks-on-ai-models.md){ .stretch .more }
+</div>
+
 </div>
 
 <p class="area-head"><span class="area a-fp">AI-first FP</span></p>
