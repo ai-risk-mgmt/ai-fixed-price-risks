@@ -252,3 +252,24 @@ a.card:hover {
 .timeline.five > div::before { grid-row: 1 / span 2; margin-bottom: 0; margin-top: 2px; }
 .timeline.five b, .timeline.five span { grid-column: 2; }
 @media (max-width: 700px) { .cards.two { grid-template-columns: 1fr; } }
+
+/* Sticky header for the risk table (risk assessment) */
+.sticky-table .md-typeset__scrollwrap, .sticky-table .md-typeset__table { overflow: visible !important; }
+.md-typeset .sticky-table table:not([class]) { overflow: visible; display: table; }
+.md-typeset .sticky-table table:not([class]) th {
+  position: sticky; top: 2.4rem; z-index: 3;
+  background-color: var(--md-default-bg-color);
+  background-image: linear-gradient(color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent), color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent));
+  box-shadow: 0 1px 0 var(--md-default-fg-color--lightest);
+}
+.md-typeset .sticky-table tr.row-flash td { animation: rowflash 2.2s ease-out; }
+@keyframes rowflash { 0% { background: color-mix(in srgb, var(--md-primary-fg-color) 22%, transparent); } 100% { background: transparent; } }
+
+.md-typeset .sticky-table table:not([class]) { table-layout: fixed; width: 100%; }
+.md-typeset .sticky-table th, .md-typeset .sticky-table td { padding: .7em .8em; }
+.md-typeset .sticky-table th:nth-child(1) { width: 9%; }
+.md-typeset .sticky-table th:nth-child(2) { width: 25%; }
+.md-typeset .sticky-table th:nth-child(3), .md-typeset .sticky-table th:nth-child(4) { width: 5%; }
+.md-typeset .sticky-table th:nth-child(5) { width: 11%; }
+.md-typeset .sticky-table th:nth-child(6) { width: 45%; }
+.md-typeset .sticky-table td:nth-child(1), .md-typeset .sticky-table th:nth-child(5) { white-space: nowrap; }

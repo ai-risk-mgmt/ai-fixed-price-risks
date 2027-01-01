@@ -45,16 +45,30 @@ Consciously take the risk. **Passive** acceptance means doing nothing until it o
 
 </div>
 
-The PMBOK® Guide adds a fifth option, **escalate**: pass the risk to a higher level (programme, portfolio, client leadership) when it is outside the project's authority. For opportunities, the same logic works in mirror image: exploit, enhance, share, accept, escalate. See [What is a project risk](what-is-risk.md#3-respond).
+The PMBOK® Guide adds a fifth option, **escalate**: pass the risk to a higher level (programme, portfolio, client leadership) when it is outside the project's authority.
+
+## Strategies for threats and opportunities
+
+Positive risks (opportunities) have their own strategies, which mirror those for threats:
+
+| For threats | What it means | For opportunities | What it means |
+| --- | --- | --- | --- |
+| **Avoid** | Change the plan so the threat cannot occur | **Exploit** | Make sure the opportunity happens |
+| **Mitigate** | Reduce probability or impact | **Enhance** | Increase probability or impact |
+| **Transfer** | Shift ownership to a third party (e.g. insurance, contract clause) | **Share** | Give ownership to a partner better able to capture it |
+| **Accept** | Take the risk consciously, often with a contingency reserve | **Accept** | Take the benefit if it comes, without acting on it |
+| **Escalate** | Pass it to a higher level when it is outside the project's authority | **Escalate** | Same, for opportunities beyond the project's control |
+
+> *Example from [What is a project risk](what-is-risk.md):* for "a key developer may leave", a **mitigation** is pairing and documentation so that knowledge is shared. An **acceptance** with contingency is a time buffer in the plan for onboarding a replacement.
 
 ## One risk, four possible responses
 
 The best way to see the difference between the strategies is to apply all four to the same risk. Take one of the typical risks from the [risk assessment](risk-assessment.md) matrix:
 
-!!! danger "Sample risk (R5 on the matrix)"
+!!! danger "Sample risk: R5 Model quality on real data below the SOW threshold"
     **Because** the proof of concept was built on a small, curated data sample (**cause**), **there is a risk that** the model's accuracy on the client's production data falls below the 90% threshold written into the SOW (**risk**), **which would** block acceptance and force weeks of extra tuning at the vendor's cost (**effect**).
 
-    Probability 3 · Impact 5 · Score **15 (high)**
+    Probability 3 · Impact 5 · Score **15 (high)** · See [R5 on the matrix](risk-assessment.md#r5)
 
 <div class="cards two" markdown>
 

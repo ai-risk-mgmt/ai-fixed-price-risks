@@ -218,4 +218,4 @@ The four techniques above cover most needs. The PMBOK® Guide lists several othe
 - **Gary Klein, "Performing a Project Premortem"**, Harvard Business Review, September 2007.
 - **PRINCE2®**: the *Identify* step of the risk management procedure.
 - **NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)**: the MEASURE function on testing and evaluating AI systems.
-- **SAFe®**: the article on spikes, on using time-boxed research to reduce technical risk.
+- **SAFe® (Scaled Agile Framework), ["Spikes"](https://scaledagileframework.com/spikes/)**: on using time-boxed research to reduce technical risk and make estimates more reliable.

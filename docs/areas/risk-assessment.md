@@ -98,6 +98,8 @@ The matrix below places the most common risks of AI-first fixed-price projects w
 <div></div><div></div><div class="rm-xlabel">Probability →</div>
 </div>
 
+<div class="sticky-table" markdown>
+
 | ID | Risk | P | I | Score | Why it sits there |
 | --- | --- | --- | --- | --- | --- |
 | <span id="r1"></span>**R1** | Unclear goals and success criteria | 4 | 5 | <span class="zone crit">20</span> | AI initiatives often start with a vague aim ("make support smarter"). Without a measurable target there is no basis for acceptance, and every deliverable can be challenged. |
@@ -113,6 +115,8 @@ The matrix below places the most common risks of AI-first fixed-price projects w
 | <span id="r9"></span>**R9** | Model provider changes or retires the model | 3 | 3 | <span class="zone med">9</span> | Providers update and deprecate models on their own schedule. A change can shift behaviour and force re-testing. |
 | <span id="r12"></span>**R12** | Key AI engineer leaves mid-project | 2 | 4 | <span class="zone med">8</span> | AI skills are scarce and knowledge often sits with one person. Not frequent, but costly when it happens. |
 | <span id="r13"></span>**R13** | Responses too slow for performance requirements | 3 | 2 | <span class="zone med">6</span> | Larger models and multi-step agents add latency. Usually solvable with a smaller model or caching, so the impact is limited. |
+
+</div>
 
 What the picture shows: the critical risks of AI-first fixed-price projects are not technical. **Unclear goals (R1) and misaligned expectations (R2)** score highest, because they make every other risk harder to handle and turn acceptance into a negotiation. Technical AI risks (R3–R6) cluster in the high zone just below them.
 

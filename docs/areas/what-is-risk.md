@@ -103,7 +103,7 @@ None of these items can be spotted in a vacuum. Each one needs a reference point
 | **Dependency** | **A map of the work and its inputs**: who delivers what, to whom and by when | You only see what the project relies on once the sequence of work and the external inputs are laid out. |
 
 !!! example "In AI-first fixed-price projects"
-    The most common gap is the first one: the objective of an AI solution is often vague ("the assistant should answer well"). Until there is a measurable target, such as a quality threshold on an agreed evaluation set, the biggest risks of the project cannot even be named properly.
+    The reference point most often missing is the one for risks: **clear objectives**. The objective of an AI solution is often vague ("the assistant should answer well"). Until there is a measurable target, such as a quality threshold on an agreed evaluation set, the biggest risks of the project cannot even be named properly.
 
 ### Risks can be positive too
 
@@ -147,21 +147,18 @@ Decide which risks matter most. For each risk, estimate:
 - **Probability**: how likely it is to occur (for example on a 1–5 scale, or low / medium / high).
 - **Impact**: how much it would affect schedule, cost, scope or quality if it occurred.
 
-Combining the two gives a priority, usually shown on a **probability–impact matrix**. Risks with high probability and high impact get attention first. Most projects use this *qualitative* assessment; *quantitative* analysis (for example a Monte Carlo simulation of schedule or cost) is reserved for large or critical projects.
+Combining the two gives a priority, usually shown on a **probability–impact matrix** (described in detail in [Risk assessment](risk-assessment.md)). Risks with high probability and high impact get attention first. Most projects use this *qualitative* assessment; *quantitative* analysis (for example a Monte Carlo simulation of schedule or cost) is reserved for large or critical projects.
 
 ### 3. Respond { #3-respond .step }
 
-Choose a strategy, agree concrete actions and assign a **risk owner**: the one person who makes sure the response happens. The PMBOK® Guide lists these strategies:
+Choose a strategy, agree concrete actions and assign a **risk owner**: the one person who makes sure the response happens. The basic strategies for threats are:
 
-| For threats | What it means | For opportunities | What it means |
-| --- | --- | --- | --- |
-| **Avoid** | Change the plan so the threat cannot occur | **Exploit** | Make sure the opportunity happens |
-| **Mitigate** | Reduce probability or impact | **Enhance** | Increase probability or impact |
-| **Transfer** | Shift ownership to a third party (e.g. insurance, contract clause) | **Share** | Give ownership to a partner better able to capture it |
-| **Accept** | Take the risk consciously, often with a contingency reserve | **Accept** | Take the benefit if it comes, without acting on it |
-| **Escalate** | Pass it to a higher level when it is outside the project's authority | **Escalate** | Same, for opportunities beyond the project's control |
+- **Avoid**: change the plan so the risk cannot occur.
+- **Transfer**: shift the consequences to another party.
+- **Mitigate**: reduce the probability or the impact.
+- **Accept**: take the risk consciously, often with a reserve set aside.
 
-> *Example:* for "a key developer may leave", a **mitigation** is pairing and documentation so that knowledge is shared. An **acceptance** with contingency is a time buffer in the plan for onboarding a replacement.
+Strategies for opportunities, contingency plans, reserves and a worked example are described in [Risk response](risk-response.md).
 
 ### 4. Monitor { #4-monitor .step }
 
@@ -175,6 +172,8 @@ Track the risks and the responses throughout the project:
 - **Communicate** the current risk picture to stakeholders, for example in every status report.
 
 Review the register at a fixed rhythm (for example weekly or every sprint) and always after a significant change.
+
+Monitoring is covered in more depth in topic 27 of the [learning plan](../learning-plan.md), *Risk monitoring and KRIs*: early warning indicators, register reviews and the escalation path.
 
 ## Further reading
 
