@@ -8,8 +8,8 @@ hide:
 
 <p class="lead">The full programme in <strong>28 topics</strong> across three areas: <strong>Risk</strong>, <strong>AI-first fixed price</strong> and <strong>DevOps</strong>. Topics are published one by one; click an available topic to open it.</p>
 
-<div class="progress"><div class="progress-bar" style="width: 7%"></div></div>
-<p class="progress-label"><strong>2 of 28</strong> topics available</p>
+<div class="progress"><div class="progress-bar" style="width: 18%"></div></div>
+<p class="progress-label"><strong>5 of 28</strong> topics available</p>
 
 <div class="legend"><span class="area a-risk">Risk</span><span class="area a-fp">AI-first FP</span><span class="area a-devops">DevOps</span><span class="area a-sum">Summary</span></div>
 
@@ -17,10 +17,10 @@ hide:
 
 <div class="plan-row live"><span class="no">1</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="areas/what-is-risk.md">What is a project risk</a></p><p class="l">Risk vs issue vs assumption; the cycle: identify, assess, respond, monitor</p></div><span class="status live">Available</span></div>
 <div class="plan-row live"><span class="no">2</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="areas/risk-identification.md">Risk identification</a></p><p class="l">Techniques: brainstorming, checklists, assumption analysis, pre-mortem</p></div><span class="status live">Available</span></div>
-<div class="plan-row"><span class="no">3</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Risk assessment</p><p class="l">Probability × impact, 5×5 matrix, risk exposure</p></div><span class="status soon">Coming soon</span></div>
-<div class="plan-row"><span class="no">4</span><div class="body"><span class="area a-risk">Risk</span><p class="t">Risk response</p><p class="l">Avoid, transfer, mitigate, accept; contingency plan; risk owner</p></div><span class="status soon">Coming soon</span></div>
+<div class="plan-row live"><span class="no">3</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="areas/risk-assessment.md">Risk assessment</a></p><p class="l">Probability × impact, 5×5 matrix, risk exposure</p></div><span class="status live">Available</span></div>
+<div class="plan-row live"><span class="no">4</span><div class="body"><span class="area a-risk">Risk</span><p class="t"><a href="areas/risk-response.md">Risk response</a></p><p class="l">Avoid, transfer, mitigate, accept; contingency plan; risk owner</p></div><span class="status live">Available</span></div>
 <div class="plan-row"><span class="no">5</span><div class="body"><span class="area a-fp">AI-first FP</span><p class="t">The fixed price model</p><p class="l">FP vs T&M vs Fixed Capacity; risk reserve; change requests</p></div><span class="status soon">Coming soon</span></div>
-<div class="plan-row"><span class="no">6</span><div class="body"><span class="area a-fp">AI-first FP</span><p class="t">Forward deployed engineering</p><p class="l">How the FDE model works; differences from staff augmentation and fixed price; risks of outcome-based pricing</p></div><span class="status soon">Coming soon</span></div>
+<div class="plan-row live"><span class="no">6</span><div class="body"><span class="area a-fp">AI-first FP</span><p class="t"><a href="areas/forward-deployed-engineering.md">Forward deployed engineering</a></p><p class="l">How the FDE model works; differences from staff augmentation and fixed price; risks of outcome-based pricing</p></div><span class="status live">Available</span></div>
 <div class="plan-row"><span class="no">7</span><div class="body"><span class="area a-fp">AI-first FP</span><p class="t">AI-first and AI-native delivery</p><p class="l">How AI agents change the SDLC and roles; an AI-native readiness assessment of a sample brief (fictional or from a public case study)</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">8</span><div class="body"><span class="area a-fp">AI-first FP</span><p class="t">Estimation in AI-first</p><p class="l">Sizing AI-first work with reusable building blocks; estimating the same sample brief</p></div><span class="status soon">Coming soon</span></div>
 <div class="plan-row"><span class="no">9</span><div class="body"><span class="area a-devops">DevOps</span><p class="t">What DevOps is</p><p class="l">Culture and the CALMS principles; where DevOps fits in the SDLC</p></div><span class="status soon">Coming soon</span></div>

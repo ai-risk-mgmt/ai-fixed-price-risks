@@ -39,6 +39,10 @@ nav:
       - Risk:
           - What is a project risk: areas/what-is-risk.md
           - Risk identification: areas/risk-identification.md
+          - Risk assessment: areas/risk-assessment.md
+          - Risk response: areas/risk-response.md
+      - AI-first FP:
+          - Forward deployed engineering: areas/forward-deployed-engineering.md
 
 extra:
   generator: false

@@ -7,6 +7,8 @@ title: Home
 
 # Home { .visually-hidden }
 
+<p class="area-head"><span class="area a-risk">Risk</span></p>
+
 <div class="cards two home-cards" markdown>
 
 <div class="card risk" markdown>
@@ -14,7 +16,7 @@ title: Home
 <span class="kicker">Risk · Topic 1</span>
 <p class="title">What is a project risk</p>
 
-Risk, issue and assumption: how they differ and how one turns into another. The four-step risk management cycle.
+Risk, issue, assumption and dependency: how they differ and how one turns into another. The four-step risk management cycle.
 
 [Read the topic :octicons-arrow-right-24:](areas/what-is-risk.md){ .stretch .more }
 </div>
@@ -27,6 +29,42 @@ Risk, issue and assumption: how they differ and how one turns into another. The 
 Four core techniques (brainstorming, checklists, assumption analysis and pre-mortem), one AI-specific technique, and when to use each.
 
 [Read the topic :octicons-arrow-right-24:](areas/risk-identification.md){ .stretch .more }
+</div>
+
+<div class="card risk" markdown>
+<span class="icon">:material-grid:</span>
+<span class="kicker">Risk · Topic 3</span>
+<p class="title">Risk assessment</p>
+
+Probability × impact, the 5×5 matrix with typical AI-first fixed-price risks, and risk exposure in money.
+
+[Read the topic :octicons-arrow-right-24:](areas/risk-assessment.md){ .stretch .more }
+</div>
+
+<div class="card risk" markdown>
+<span class="icon">:material-shield-check-outline:</span>
+<span class="kicker">Risk · Topic 4</span>
+<p class="title">Risk response</p>
+
+Avoid, transfer, mitigate, accept. One sample risk with four possible responses, contingency plans and the risk owner.
+
+[Read the topic :octicons-arrow-right-24:](areas/risk-response.md){ .stretch .more }
+</div>
+
+</div>
+
+<p class="area-head"><span class="area a-fp">AI-first FP</span></p>
+
+<div class="cards two home-cards" markdown>
+
+<div class="card assume" markdown>
+<span class="icon">:material-rocket-launch-outline:</span>
+<span class="kicker">AI-first FP · Topic 6</span>
+<p class="title">Forward deployed engineering</p>
+
+How the FDE model works, how it differs from staff augmentation and fixed price, and the risks of outcome-based pricing.
+
+[Read the topic :octicons-arrow-right-24:](areas/forward-deployed-engineering.md){ .stretch .more }
 </div>
 
 </div>

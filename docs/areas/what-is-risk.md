@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 
 # What is a project risk
 
@@ -72,8 +68,42 @@ Something we **accept as true without proof**, so that we can plan and estimate.
 - **Every assumption is a hidden risk.** The question to ask of each one is: *what if it turns out to be false?* If the test environment arrives in week four instead of week one, the schedule slips. That possibility is a risk and belongs in the risk register.
 - **A risk that materialises becomes an issue.** The developer *may* leave (risk) → the developer *has resigned* (issue). From that moment it needs action, not assessment.
 
+### The fourth term: dependency
+
+The RAID log adds a fourth item to risks, assumptions and issues:
+
+<div class="cards" style="grid-template-columns: 1fr;" markdown>
+
+<div class="card blue" markdown>
+<span class="icon">:material-link-variant:</span>
+<span class="kicker">Relationship</span>
+<p class="title">Dependency</p>
+
+Something the project **needs from someone or something else** before it can move on: another task, another team, the client or a third party. A dependency is not uncertain in itself, but it is one of the most common **sources of risk**, because the project does not control it.
+
+<p class="example">"Integration testing can start only when the client delivers access to its API test environment."</p>
+
+<p class="meta"><b>Action:</b> name an owner and a needed-by date; track it<br><b>Recorded in:</b> dependency log · <b>Becomes a risk when:</b> the delivery date is uncertain</p>
+</div>
+
+</div>
+
 !!! tip "RAID log"
-    Many teams keep all of these in one document called a **RAID log**: **R**isks, **A**ssumptions, **I**ssues and **D**ependencies. One place and one review rhythm make it easy to move an item from one column to another when its nature changes.
+    Many teams keep all four in one document called a **RAID log**: **R**isks, **A**ssumptions, **I**ssues and **D**ependencies. One place and one review rhythm make it easy to move an item from one column to another when its nature changes, for example when a late dependency turns into an issue.
+
+### What you need to identify each one
+
+None of these items can be spotted in a vacuum. Each one needs a reference point:
+
+| Item | You cannot identify it without… | Why |
+| --- | --- | --- |
+| **Risk** | **Clear objectives and a baseline**: agreed scope, schedule, budget, quality targets and acceptance criteria | A risk is an uncertain effect *on objectives*. If nobody has agreed what success looks like, there is nothing to be at risk, and no way to judge how much a risk would matter. |
+| **Issue** | **A plan and current status data**: what should be happening now, and what is actually happening | An issue is a problem that is already affecting the project. You only see it by comparing reality (progress, metrics, blockers) against the plan. |
+| **Assumption** | **The estimate written down together with the reasons behind the numbers**: what the plan relies on, such as data, people and client inputs | An assumption nobody wrote down cannot be checked. Ask *"what has to be true for this estimate to hold?"* and write the answers down. |
+| **Dependency** | **A map of the work and its inputs**: who delivers what, to whom and by when | You only see what the project relies on once the sequence of work and the external inputs are laid out. |
+
+!!! example "In AI-first fixed-price projects"
+    The most common gap is the first one: the objective of an AI solution is often vague ("the assistant should answer well"). Until there is a measurable target, such as a quality threshold on an agreed evaluation set, the biggest risks of the project cannot even be named properly.
 
 ### Risks can be positive too
 
@@ -91,7 +121,7 @@ A risk written as one word ("staffing", "data") cannot be assessed or managed. D
 <div class="issue"><b>Effect</b>Integration would be delayed by several weeks.</div>
 </div>
 
-The cause is a fact today, the risk is the uncertain event, and the effect is what happens to the objectives. Written this way, the risk shows where to act: on the cause (to lower probability) or on the effect (to lower impact).
+The cause is a fact today, the risk is the uncertain event, and the effect is what happens to the objectives. Written this way, the risk shows **where you can act**: remove the **cause** (share knowledge from day one, so the project no longer depends on one person), make the **event** less likely (keep the developer engaged), or soften the **effect** (a time buffer and a plan to onboard a replacement).
 
 !!! example "In AI-first fixed-price projects"
     Fixed price moves most of the risk to the vendor: every unvalidated assumption in the estimate becomes the vendor's cost if it turns out false. AI adds its own uncertainty, such as model quality on real data, data access and usage costs. That is why assumptions deserve particular attention here, and why it pays to write them explicitly into the SOW.

@@ -1,7 +1,3 @@
----
-hide:
-  - navigation
----
 
 # Risk identification
 
@@ -150,7 +146,7 @@ Projects with an AI component get one more technique, specific to AI:
 
 ## Pre-mortem { #pre-mortem }
 
-**What it is.** Before the project starts, the team imagines that it is already over and **has failed**, then asks: *why did it fail?* Psychologist Gary Klein described the technique in Harvard Business Review in 2007. It builds on research into *prospective hindsight*: Klein cites a 1989 study by Mitchell, Russo and Pennington which found that imagining an event has already happened raised people's ability to correctly identify reasons for future outcomes by 30%.
+**What it is.** Before the project starts, the team imagines that it is already over and **has failed**, then asks: *why did it fail?* Psychologist Gary Klein described the technique in Harvard Business Review in 2007, building on research into *prospective hindsight*: imagining that an event has already happened helps people explain why it could happen. Later studies support it: in a 2010 experiment the pre-mortem reduced overconfidence more than other ways of critiquing a plan, and a 2017 field study found that teams using it made fewer errors without spending more time on planning.
 
 Its main advantage is psychological. In a normal planning meeting people hesitate to question the plan. When failure is presented as a "fact", naming its causes is no longer pessimism; it is the task.
 
@@ -166,7 +162,7 @@ Its main advantage is psychological. In a normal planning meeting people hesitat
     When the plan is ready and confidence is high, especially before signing a fixed-price contract, on strategic projects, or when the team is very optimistic about a new technology.
 
 !!! warning "Watch out for"
-    It only works if people feel safe to speak. The facilitator, often the project manager, should take part as an equal and must not defend the plan during the session.
+    It only works if people feel safe to speak. The facilitator, often the project manager, should take part as an equal and must not defend the plan during the session. Research from 2021 adds one caution: a pre-mortem can make people blame external factors, such as the client or suppliers. Ask the team explicitly for causes within its own control as well.
 
 ## AI-specific technique: real-data spike { #real-data-spike }
 
@@ -202,7 +198,7 @@ Its main advantage is psychological. In a normal planning meeting people hesitat
     Before committing to a fixed price for any AI component, especially when the client expects a specific accuracy or when nobody has yet seen the real data.
 
 !!! warning "Watch out for"
-    A spike on clean, hand-picked data creates false confidence, which is worse than no spike at all. Results from a small sample are indicative, not a guarantee: say so in the SOW. Keep the time box strict and treat the spike code as throwaway.
+    A spike on clean, hand-picked data creates false confidence, which can be worse than no spike at all. Results from a small sample are indicative, not a guarantee: say so in the SOW. Keep the time box strict and treat the spike code as throwaway.
 
 ## Other techniques worth knowing { #other-techniques }
 
