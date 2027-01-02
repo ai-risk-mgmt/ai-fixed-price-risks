@@ -1,6 +1,6 @@
 # Security and data in AI
 
-<p class="lead"><strong>In AI-first delivery, the client's code and data pass through more hands than ever: the team's machines, AI agents, AI providers' clouds and third-party tools.</strong> This lesson is about protecting those assets and the client's rights in them. How attackers manipulate AI models themselves is covered in [Attacks on AI models](attacks-on-ai-models.md).</p>
+<p class="lead"><strong>In AI-first delivery, the client's code and data pass through more hands than ever: the team's machines, AI agents, AI providers' clouds and third-party tools.</strong> This lesson is about protecting those assets and the client's rights in them. How attackers manipulate AI models themselves is covered in <a href="attacks-on-ai-models.md">Attacks on AI models</a>.</p>
 
 ## Where client assets travel { #data-flow }
 

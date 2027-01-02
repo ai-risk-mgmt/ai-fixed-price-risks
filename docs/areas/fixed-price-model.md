@@ -1,77 +1,59 @@
 # The fixed price model
 
-<p class="lead"><strong>A contract model does not remove risk. It decides who carries it.</strong> This lesson compares the three models most often used in software delivery (time and materials, fixed capacity and fixed price) and explains three mechanisms that make fixed price work: capacity, the risk reserve and change requests.</p>
+<p class="lead"><strong>In fixed price, the vendor promises a defined result for one agreed price, and takes on the risk that the work costs more than planned.</strong> This lesson explains what exactly the vendor takes on, and the three mechanisms that make fixed price work: capacity, the risk reserve and change requests. How fixed price compares with staff augmentation and other models is covered in <a href="forward-deployed-engineering.md">Forward deployed engineering</a>.</p>
 
-## Three models at a glance { #three-models }
+## What the vendor takes on { #what-the-vendor-takes-on }
+
+A fixed price does not make risk disappear. It moves most of the **delivery risk** to the vendor, while the client keeps the risk of **changing its mind**.
+
+| Risk | Who carries it in fixed price | How to protect the price |
+| --- | --- | --- |
+| **The estimate is wrong** (the work takes longer) | Vendor | A [risk reserve](#risk-reserve) calculated from named risks |
+| **The team is less productive than planned**, including the expected AI speed-up | Vendor | A [capacity plan](#capacity) based on measured, not assumed, productivity |
+| **The client changes the scope** | Client, through a change request | A disciplined [change request](#change-requests) process |
+| **Requirements are vague** | Disputed, and in practice often the vendor | Clear acceptance criteria, and the rule that separates a [clarification from a change](#change-requests) |
+| **People leave or are unavailable** | Vendor | Buffer in the capacity plan; knowledge not held by one person |
+| **Defects found after delivery** | Vendor, within the warranty | Testing and an agreed definition of done |
+| **The AI provider changes a model or its prices** | Vendor, unless the contract says otherwise | A contract clause on model changes; AI usage costs in the estimate |
+
+!!! tip "The rule behind the table"
+    The party that **controls** a risk should carry it. The vendor controls how it estimates and works, so it carries the estimate. The client controls what it asks for, so it pays for scope changes.
+
+## Capacity { #capacity }
+
+Capacity is the amount of work a team can deliver in a period. In fixed price the client does not buy capacity, but **the price is built on the vendor's capacity plan**: how many people, with which skills, for how long, are needed to deliver the scope.
+
+A capacity plan behind a fixed price should cover:
 
 <div class="cards three" markdown>
 
 <div class="card blue" markdown>
-<span class="kicker">Time and materials (T&M)</span>
-<p class="title">The client buys hours</p>
+<span class="kicker">The team</span>
 
-The client pays agreed rates for the time actually worked. Scope can change at any moment; the final cost is open.
-
-<p class="meta"><b>Paid for:</b> effort</p>
+- **Size and skill mix**, including senior people for review
+- **Availability**: holidays, onboarding, part-time roles
 </div>
 
 <div class="card assume" markdown>
-<span class="kicker">Fixed capacity</span>
-<p class="title">The client buys a team</p>
+<span class="kicker">The productivity</span>
 
-A dedicated team of agreed size and skills for a fixed monthly fee. The client sets priorities; the vendor keeps the team staffed and productive.
-
-<p class="meta"><b>Paid for:</b> a team per month</p>
+- How much the team delivers per sprint, **including the AI speed-up**
+- Based on **measurement**, not on vendor claims
 </div>
 
 <div class="card risk" markdown>
-<span class="kicker">Fixed price (FP)</span>
-<p class="title">The client buys a result</p>
+<span class="kicker">The client's side</span>
 
-One agreed price for a defined scope, delivered by an agreed date. If it takes more effort than planned, the vendor pays for it.
-
-<p class="meta"><b>Paid for:</b> deliverables</p>
+- **Client time** for decisions, reviews, testing and access
+- Written into the SOW as an **assumption**
 </div>
 
 </div>
-
-Lesson 6 compares fixed price with staff augmentation and [forward deployed engineering](forward-deployed-engineering.md). Here the focus is on how risk moves between the three classic models.
-
-## Who carries the risk { #who-carries-the-risk }
-
-<div class="rspec">
-  <div class="rspec-points">
-    <div class="rspec-pt blue" style="left: 10%"><b>T&M</b></div>
-    <div class="rspec-pt assume" style="left: 50%"><b>Fixed capacity</b></div>
-    <div class="rspec-pt risk" style="left: 90%"><b>Fixed price</b></div>
-  </div>
-  <div class="rspec-bar"></div>
-  <div class="rspec-ends"><span>← Client carries most of the risk</span><span>Vendor carries most of the risk →</span></div>
-</div>
-
-The picture is a simplification: each model splits **different kinds of risk** differently.
-
-| Risk | T&M | Fixed capacity | Fixed price |
-| --- | --- | --- | --- |
-| **The estimate is wrong** (the work takes longer) | Client | Client: less gets done in the same months | **Vendor** |
-| **The scope changes** | Client | Client: reprioritises the backlog | Client, **through change requests** |
-| **The team is less productive than planned** (including the expected AI speed-up) | Client | Shared: client gets less, vendor must fix team performance | **Vendor** |
-| **People leave or are unavailable** | Client finds the gap in output | **Vendor**: must replace people quickly | **Vendor** |
-| **Quality problems found later** | Client | Client, unless a warranty says otherwise | **Vendor**, within the warranty |
-
-!!! tip "The rule behind the table"
-    The party that **controls** a risk should carry it. The vendor controls how it estimates and works, so in fixed price it carries the estimate. The client controls what it asks for, so scope changes are paid by the client in every model.
-
-## Capacity { #capacity }
-
-Capacity is the amount of work a team can deliver in a period. It matters in every model, but it means something different in each:
-
-- In **T&M**, capacity is simply the people the client pays for.
-- In **fixed capacity**, it is **the product**: the vendor commits to a team of a given size and skill mix, and to replacing anyone who leaves within an agreed time.
-- In **fixed price**, capacity is **the vendor's internal plan**: how many people, for how long, are needed to deliver the scope. The client does not buy it, but the price is built on it.
 
 !!! example "In AI-first projects"
-    With AI agents doing most of the coding, **headcount no longer tells you output**. A team of four with well-run agents may deliver what used to need eight, or may not, if the agents struggle on the codebase. In fixed capacity, agree how output will be measured, not only how many people are on the team. In fixed price, the capacity plan rests on an assumption about AI productivity, which should be [measured, not assumed](risk-identification.md#ai-delivery-spike).
+    With AI agents doing most of the coding, **headcount no longer tells you output**. A team of four with well-run agents may deliver what used to need eight, or may not, if the agents struggle on the codebase. The capacity plan rests on an assumption about AI productivity, which should be [measured, not assumed](risk-identification.md#ai-delivery-spike). And as AI speeds up coding, **the client's capacity** to decide, review and accept often becomes the bottleneck.
+
+In a **fixed capacity** contract (also called a **dedicated team**), capacity is the opposite: it is exactly what the client buys, while the scope stays open.
 
 ## The risk reserve { #risk-reserve }
 
@@ -87,14 +69,6 @@ In fixed price, the vendor carries the estimate risk, so the price must include 
 - The **risk reserve** (contingency reserve) covers the **known risks** in the register. How to size it from expected monetary value is explained in [Risk assessment](risk-assessment.md#risk-exposure).
 - The vendor may also hold a **management reserve** for unknown risks. It usually sits outside the price shown to the client, in the vendor's own budget.
 - **Unused reserve becomes margin** for the vendor. Used-up reserve with work still left means the margin is being eaten.
-
-How the reserve works in the other models:
-
-| | T&M | Fixed capacity | Fixed price |
-| --- | --- | --- | --- |
-| **Is a risk reserve in the price?** | No | No | **Yes** |
-| **Where the buffer for surprises sits** | In the client's budget | In the backlog: lower-priority items are dropped | In the vendor's price |
-| **Who keeps what is not used** | Client | Client | Vendor |
 
 !!! warning "Watch out for"
     A reserve that is too small makes the price attractive and the project loss-making. A reserve that is too big loses the deal. That is why the reserve should be **calculated from named risks**, not added as a flat percentage: it is defensible in negotiation and it shows which assumptions drive the price.
@@ -121,32 +95,22 @@ In fixed price, the scope is fixed, so any change must go through a **change req
   <div><b>New baseline</b><span>Scope, plan, price and risk register are updated. Only now does the work start.</span></div>
 </div>
 
-**How change behaves in each model:**
-
-- **T&M**: no CR needed; the client simply redirects the team, and the bill follows.
-- **Fixed capacity**: changes go into the backlog and push other items out; a CR is needed only to change the team itself.
-- **Fixed price**: every change needs a CR. Without a disciplined process, small unpriced changes add up (**scope creep**) and eat the reserve.
+!!! warning "Watch out for scope creep"
+    Small changes done "as a favour", without a change request, add up and quietly eat the reserve. Keep a **change log**, agree in advance **who may approve changes** (the change authority), and consider a small **change budget** for minor changes, so that they do not each need a negotiation.
 
 !!! example "Change requests in AI-first fixed price"
     - **"The agent can do it in an hour."** AI makes building a change fast, but review, testing, regression and documentation still cost time. Price the whole change, not the coding.
     - **The AI itself changes.** When the AI provider updates or retires a model, a feature built on it may behave differently. Agree in the contract whether adapting to a new model version is a change or part of the fixed scope.
     - **Vague requirements produce disputes about what is a change.** How to write requirements that prevent this is the subject of topic 19 in the [learning plan](../learning-plan.md).
 
-## Choosing the model { #choosing }
-
-| Choose | When |
-| --- | --- |
-| **T&M** | The scope is unclear or exploratory, and the client wants full control and can manage the team |
-| **Fixed capacity** | The work is ongoing, priorities change often, and the client wants a stable team with predictable monthly cost |
-| **Fixed price** | The scope can be written down as testable requirements, the client needs budget certainty, and the vendor can estimate with confidence |
-
-Many engagements combine them: for example a short **T&M discovery phase** to clarify scope and measure AI productivity, followed by a **fixed price** for the build.
+!!! tip "Fixed price does not have to start on day one"
+    When the scope or the AI productivity is still uncertain, a short **time-and-materials discovery phase** can clarify the requirements and measure what the AI really delivers, followed by a **fixed price** for the build.
 
 !!! success "Key takeaways"
-    - A contract model **allocates** risk; it does not remove it.
-    - In fixed price, the vendor carries the **estimate and productivity** risk; the client still pays for **scope changes**.
-    - In AI-first projects, **headcount no longer predicts output**: base capacity on measured AI productivity.
-    - The **risk reserve** belongs in the fixed price and should be calculated from named risks.
+    - In fixed price, the vendor carries the **estimate and productivity** risk; the client pays for **scope changes**.
+    - The price is built on a **capacity plan**: team, productivity (measured, including AI) and the client's own time.
+    - In AI-first projects, **headcount no longer predicts output**.
+    - The **risk reserve** belongs in the price and should be calculated from named risks.
     - Every change goes through a **change request** before work starts; price the whole change, not only the coding.
 
 ## Further reading

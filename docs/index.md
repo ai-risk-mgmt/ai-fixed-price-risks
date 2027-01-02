@@ -82,7 +82,7 @@ Training data poisoning, model theft and input manipulation: how they work and w
 <span class="kicker">AI-first FP · Topic 5</span>
 <p class="title">The fixed price model</p>
 
-Fixed price vs T&M vs fixed capacity: who carries which risk, capacity, the risk reserve and change requests.
+What the vendor takes on in fixed price, and the three mechanisms that protect the price: capacity, the risk reserve and change requests.
 
 [Read the topic :octicons-arrow-right-24:](areas/fixed-price-model.md){ .stretch .more }
 </div>
