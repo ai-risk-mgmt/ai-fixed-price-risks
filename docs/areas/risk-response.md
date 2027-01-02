@@ -148,6 +148,13 @@ A few rules of thumb:
 3. **Make it concrete.** A good response is **specific** (what exactly), **owned** (who), **funded** (what it costs and where the money comes from), **timed** (by when) and **agreed** (with the people who must act).
 4. **Record the decision.** Especially for accepted risks: writing down *why* you accepted a risk protects you when it occurs.
 
+!!! success "Key takeaways"
+    - Four strategies for threats: **avoid, transfer, mitigate, accept**; escalate what is beyond your authority.
+    - One risk can have several possible responses: choose by **cost compared with the reduction in exposure**.
+    - Watch for **secondary risks** created by the response itself.
+    - A **contingency plan** has a trigger and a budget agreed in advance; a workaround is improvised under pressure.
+    - Every significant risk has **one named owner**.
+
 ## Further reading
 
 - **PMBOK® Guide** (Project Management Institute): *Plan Risk Responses* and *Implement Risk Responses*.

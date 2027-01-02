@@ -52,6 +52,16 @@ Avoid, transfer, mitigate, accept. One sample risk with four possible responses,
 </div>
 
 <div class="card risk" markdown>
+<span class="icon">:material-lock-outline:</span>
+<span class="kicker">Risk · Topic 13</span>
+<p class="title">Security and data in AI</p>
+
+Client data in AI tools, hijacked coding agents, licensing and code ownership: three risks and their safeguards.
+
+[Read the topic :octicons-arrow-right-24:](areas/security-and-data.md){ .stretch .more }
+</div>
+
+<div class="card risk" markdown>
 <span class="icon">:material-shield-bug-outline:</span>
 <span class="kicker">Risk · Topic 14</span>
 <p class="title">Attacks on AI models</p>
@@ -66,6 +76,16 @@ Training data poisoning, model theft and input manipulation: how they work and w
 <p class="area-head"><span class="area a-fp">AI-first FP</span></p>
 
 <div class="cards two home-cards" markdown>
+
+<div class="card assume" markdown>
+<span class="icon">:material-scale-balance:</span>
+<span class="kicker">AI-first FP · Topic 5</span>
+<p class="title">The fixed price model</p>
+
+Fixed price vs T&M vs fixed capacity: who carries which risk, capacity, the risk reserve and change requests.
+
+[Read the topic :octicons-arrow-right-24:](areas/fixed-price-model.md){ .stretch .more }
+</div>
 
 <div class="card assume" markdown>
 <span class="icon">:material-rocket-launch-outline:</span>

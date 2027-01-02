@@ -99,6 +99,12 @@ For the vendor, it moves risk even further than fixed price: **in fixed price th
 !!! tip "The thread through all models"
     Each model answers the same question differently: **who carries the risk of the unknown?** In staff augmentation, the client. In fixed price, the vendor, for a defined scope. In outcome-based pricing, the vendor again, but for the result itself. FDE sits in the middle and works only when the commercial terms say clearly how that risk is shared.
 
+!!! success "Key takeaways"
+    - In **FDE**, senior engineers work inside the client's team and environment and **own a business outcome**, not a list of tasks.
+    - Staff augmentation, fixed price, FDE and outcome-based pricing differ in **who carries the risk of the unknown**.
+    - Fixed price puts that risk on the **vendor**, for a defined scope and its assumptions, such as the expected AI productivity.
+    - Outcome-based pricing needs **measurable outcomes the vendor can influence**, independent measurement, and caps and floors.
+
 ## Further reading
 
 - **PMBOK® Guide** (Project Management Institute): procurement and contract types (fixed price, time and materials, incentive fees).

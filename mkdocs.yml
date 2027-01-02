@@ -44,8 +44,10 @@ nav:
           - Risk identification: areas/risk-identification.md
           - Risk assessment: areas/risk-assessment.md
           - Risk response: areas/risk-response.md
+          - Security and data in AI: areas/security-and-data.md
           - Attacks on AI models: areas/attacks-on-ai-models.md
       - AI-first FP:
+          - The fixed price model: areas/fixed-price-model.md
           - Forward deployed engineering: areas/forward-deployed-engineering.md
 
 extra:

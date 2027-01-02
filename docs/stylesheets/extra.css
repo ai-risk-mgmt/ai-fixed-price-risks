@@ -313,3 +313,23 @@ a.card:hover {
 .md-typeset .meta-note::first-letter { color: inherit; }
 .timeline.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 900px) { .timeline.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Lesson 5: risk spectrum, price bar ---------- */
+.rspec { position: relative; margin: 1.4em 0 1.6em; padding: 0 6px; }
+.rspec-points { position: relative; height: 56px; }
+.rspec-pt { position: absolute; bottom: -9px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rspec-pt b { font-size: .76rem; white-space: nowrap; order: 0; }
+.rspec-pt::after { content: ""; order: 1; width: 16px; height: 16px; border-radius: 50%; background: var(--md-default-bg-color); border: 4px solid var(--accent); }
+.rspec-bar { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--c-blue), #e3b91c 50%, var(--c-risk)); opacity: .8; }
+.rspec-ends { display: flex; justify-content: space-between; font-size: .68rem; color: var(--md-default-fg-color--light); margin-top: 8px; }
+.pricebar { display: flex; gap: 4px; margin: 1.2em 0 .8em; border-radius: 12px; overflow: hidden; }
+.pb { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pb b { font-size: .78rem; }
+.pb span { font-size: .66rem; opacity: .85; line-height: 1.35; }
+.pb.base { background: color-mix(in srgb, var(--c-blue, #3b6fd8) 16%, transparent); }
+.pb.reserve { background: color-mix(in srgb, #e3b91c 28%, transparent); }
+.pb.margin { background: color-mix(in srgb, var(--c-good) 20%, transparent); }
+.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .cards.three { grid-template-columns: 1fr; } }
+.md-typeset .card ul { margin-left: 0; padding-left: 1.05em; }
+.md-typeset .cards.three .card ul li { margin-left: 0; font-size: .75rem; }

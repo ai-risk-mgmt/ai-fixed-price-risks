@@ -214,6 +214,13 @@ The four techniques above cover most needs. The PMBOK® Guide lists several othe
 | **SWOT analysis** | Looks at strengths, weaknesses, opportunities and threats; helpful for finding opportunities, not only threats. |
 | **Root cause analysis** | Looks behind a visible problem to its underlying causes, which often reveals further risks. |
 
+!!! success "Key takeaways"
+    - No single technique finds everything: **combine** brainstorming, checklists, assumption analysis and pre-mortem.
+    - Checklists bring in **lessons from past projects**; include an AI-first delivery category.
+    - Write down and check **every assumption behind the estimate**, above all the expected AI productivity.
+    - A **pre-mortem** makes it safe to say what could go wrong before it does.
+    - An **AI delivery spike** measures what AI really delivers on the real codebase, instead of assuming it.
+
 ## Further reading
 
 - **PMBOK® Guide** (Project Management Institute): the *Identify Risks* process and its tools and techniques.

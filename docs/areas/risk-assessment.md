@@ -157,6 +157,13 @@ In practice:
 - **Track inherent and residual risk**: the score before and after the response shows whether the response is worth its cost.
 - **Agree the scores with the team**, not alone: a single person's scoring reflects a single person's blind spots.
 
+!!! success "Key takeaways"
+    - Score each risk for **probability and impact** on scales agreed **before** scoring.
+    - The **5×5 matrix** shows priorities: critical risks need a response before you commit to a price.
+    - For the few risks that drive the price, calculate **exposure in money (EMV)** to size the contingency reserve.
+    - The matrix **starts a conversation**; it is not precise maths, so write down why each score was given.
+    - **Re-assess** regularly and agree the scores with the team.
+
 ## Further reading
 
 - **PMBOK® Guide** (Project Management Institute): *Perform Qualitative Risk Analysis* and *Perform Quantitative Risk Analysis*.

@@ -175,6 +175,13 @@ Review the register at a fixed rhythm (for example weekly or every sprint) and a
 
 Monitoring is covered in more depth in topic 27 of the [learning plan](../learning-plan.md), *Risk monitoring and KRIs*: early warning indicators, register reviews and the escalation path.
 
+!!! success "Key takeaways"
+    - A **risk** is uncertain and in the future; an **issue** is happening now; an **assumption** is taken as true without proof; a **dependency** is something the project needs from outside.
+    - An unverified assumption is a potential risk, and a risk that occurs becomes an issue.
+    - Describe risks as **cause → event → effect**, so you know where you can act.
+    - In AI-first fixed price, the **AI productivity in the price**, **hallucinations** and **non-determinism** need managing from day one.
+    - Risk management is a **cycle**: identify, assess, respond, monitor, repeated throughout the project.
+
 ## Further reading
 
 - **PMBOK® Guide** (Project Management Institute): Project Risk Management in the 6th edition; the risk-related performance domain in later editions.
